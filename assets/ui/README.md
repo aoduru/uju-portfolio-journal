@@ -9,6 +9,35 @@ structure, motion, state and layout. Her hand supplies every surface.
 
 ---
 
+## The cover, in short
+
+Added 2026-11-15, because the rest of this file answers it in four places.
+
+**What I need from you:** two PNGs, `cover-front.png` and `cover-back.png`,
+**1710 × 2310**, opaque, painted to all four edges, square corners, sRGB.
+Dropped in `~/Desktop/journal-assets-inbox/`.
+
+**What "baked" means:** one flat image with the leather already in it. Not a
+transparent overlay, not a separate texture file. Your strokes let the grain
+show through them, and that only survives if it was there when you painted.
+
+**In Procreate:** flat `#C4472B` → grain layer above it → set that layer to
+**Clipping Mask**, blend mode **Overlay** (Soft Light if Overlay reads harsh),
+opacity **18–30%** → scribbles and lettering ABOVE the grain. Same tile, same
+scale, same opacity on the back cover.
+
+**Two things to settle before you paint:**
+
+1. **Where the leather came from.** If it was downloaded, it probably cannot
+   ship — see *Open — where the leather came from*.
+2. **Whether the title is painted or live text.** Changes what you draw — see
+   *One thing the sketch does not answer*. Recommendation: paint the white box
+   empty and let the name and role sit inside it as live text.
+
+**Not needed:** a spine, a fore-edge, or a separate leather tile.
+
+---
+
 ## How to deliver — read once, applies to everything
 
 **Format.** PNG. Transparent background unless the table says "opaque".
@@ -77,15 +106,19 @@ These are the hero pieces. More work each, but all five are certain.
 
 | Asset | Size | Opaque? | Notes |
 |---|---|---|---|
-| `cover-front.png` | 1600 × 2160 | opaque¹ | **The hero.** Your sketch is already the design. Letter "Uju Duru" into it — that lettering is the most characterful part and shouldn't be a webfont. **Leave a clear horizontal band under the title for the role line**, which stays live text so it can change without a redraw (the UX-Engineer-vs-software-engineering question is still open, and you shouldn't have to repaint a cover to settle it). Keep anything important out of the outer ~6%: that's where the rounded corner, the edge and the sheen sit. |
-| `cover-back.png` | 1600 × 2160 | opaque¹ | Carries Contact. **Leave a clear area roughly centred** for the email / LinkedIn / GitHub links, which are live text and must stay selectable and clickable. |
-| `spine.png` | 150 × 2000 | opaque¹ | Seen edge-on when the book is shut. Narrow, so don't put detail in it that won't survive. |
-| `fore-edge.png` | 200 × 2000 | opaque | The stacked page-edges on the open side of the block. This is what sells the thickness — currently faked with CSS stripes and it's the weakest part of the greybox. |
-| `page-NN.png` | 1400 × 1890 | opaque | 2–3 cream paper variants so facing pages don't look identical. **Keep these very low contrast** — text sits directly on them, and a busy paper makes the whole site unreadable. Grain and a faint tone shift, nothing more. |
+| `cover-front.png` | 1710 × 2310 | opaque | **The hero.** Your sketch is already the design. Full bleed — paint to all four edges, **square corners**; the rounding is CSS and it will clip your art for you. Keep anything important out of the outer ~6%: that is where the corner, the edge and the sheen sit. See the title question below before painting any lettering. |
+| `cover-back.png` | 1710 × 2310 | opaque | Carries Contact. Same leather, same scale, same opacity as the front, or the book looks made of two materials. **Leave a clear area in the lower half** for the email / LinkedIn / GitHub links, which are live text and must stay selectable and clickable. |
+| `page-NN.png` | 1710 × 2310 | opaque | 2–3 cream paper variants so facing pages don't look identical. **Keep these very low contrast** — text sits directly on them, and a busy paper makes the whole site unreadable. Grain and a faint tone shift, nothing more. |
 
-¹ Opaque **only if the covers stay painted edge to edge.** If the book
-becomes leather-bound, these three become transparent overlays instead and get
-a lot smaller to draw — see the open question below.
+**1710 × 2310 is exactly 3× the 570 × 770 page**, and supersedes the 1600 × 2160
+written here before. The book scales to the window and stops at 1.45×, so on a
+retina screen the cover can be asked for 1653 device pixels across — 1600 was
+fractionally short of its own worst case.
+
+**`spine.png` and `fore-edge.png` are not needed.** They were in the plan; the
+port did not build either surface. The block under each half is CSS, and there
+is no spine element at all. Don't draw them — if they get built, they will be
+specced then, against real measurements.
 
 ---
 
@@ -102,13 +135,20 @@ cream paper plate that was recommended to dodge it is not needed. The white
 patch behind the title already does that job, as paint rather than paper.
 
 **Bake the grain into the artwork in Procreate — do not ship a separate
-leather tile.** This is a hard technical constraint, not a preference.
-Grain that reads *through* drawn marks means a `multiply` or `overlay` layer
-on top, and `mix-blend-mode` is one of the properties that forces
-`transform-style` back to flat and collapses the 3D book. Stacked background
-layers can only put the leather *under* the marks, where grain shows around
-them but never through them — which is backwards, since the strokes in the
-sketch have tooth in them.
+leather tile.** The reason, corrected 2026-11-15 after actually testing it:
+
+The original reasoning said CSS could not composite grain at all, because
+`mix-blend-mode` forces `transform-style` back to flat and collapses the book.
+That is true of `mix-blend-mode` — but `background-blend-mode` is a different
+property and is *not* on the flattening list. Measured: the grain renders over
+the cover colour and the book keeps `preserve-3d`. So a leather cover can be
+done live in CSS, and if a plain textured board is ever wanted, that is how.
+
+What has not changed is the answer for YOUR cover, for a simpler reason. Your
+marks let the grain show *through* them — the strokes have tooth. A CSS
+background can only put leather *under* the artwork, and your artwork arrives
+as one opaque PNG that covers it. The tooth inside the strokes only exists if
+it was there when you painted them. So it still gets baked.
 
 In Procreate it is a texture layer and a blend mode: one step, visible as you
 work, and you control how much. The only thing given up is recolouring the
@@ -139,11 +179,20 @@ role. The plan asks the cover to do real work — someone should know whose site
 this is and what you do before they click anything, since it is the only thing
 on screen until they open it. "UJU'S JOURNAL" gives a first name.
 
-Two ways out, both fine, but one needs deciding before the cover is painted:
-leave a clear horizontal band for a live-text role line (as the Batch 3 row
-says), or let the top bar carry name and role and keep the cover purely as an
-object. The second is more honest to the sketch; it just means the bar has to
-be more present than a quiet wordmark.
+The 2026-11-15 mockup adds a third way, and it is the best of them: the title
+sits in a **painted white box**. Draw that box EMPTY and the name and role go
+inside it as live text. You get the hand-painted container — which is the part
+that has to be drawn — and the words stay real text: selectable, searchable,
+and rewordable without a repaint. That matters while the
+UX-Engineer-vs-software-engineering question is still open.
+
+The other two, for the record: paint the lettering in and accept that the name
+and role become pixels; or let the top bar carry name and role and keep the
+cover purely as an object, which is most honest to the sketch but asks the bar
+to be more present than a quiet wordmark.
+
+**Recommended: the empty painted box.** Decide before painting — it changes
+what you draw.
 
 Note the cover title and `wordmark.png` are different assets. The title is
 painted into `cover-front.png`; the wordmark is the bar, and currently says
@@ -228,6 +277,27 @@ arrow — and it is the best-looking thing on the site. Two ways in:
 | Asset | Size | Opaque? | Notes |
 |---|---|---|---|
 | `portrait.png` | 1200 × 1500 | transparent | You, for the About spread. A picture rather than a container, so it does not need layout to exist — drawable whenever. The notes and marginalia around it wait for real sizes. |
+
+---
+
+## Open — where the leather came from
+
+Raised 2026-11-15, when the first cover mockup arrived built on a downloaded
+texture. **This is the one thing that can stop the cover shipping**, so settle
+it before painting the real one.
+
+A leather photo from Pinterest, a stock site, or a texture pack carries a
+licence, and this site is public. Three outcomes:
+
+- **You made or photographed it** — fine, ship it.
+- **It is explicitly CC0 or public domain** (ambientCG, Poly Haven, and the
+  like) — fine, and note the source here.
+- **Anything else, or you are not sure** — use
+  `prototypes/leather/leather-grain-1024.png` instead. It is generated, so
+  there is nothing to license, and it is tunable: pebble size, crease depth
+  and contrast are numbers in `generate.py`. Same workflow, one layer swapped.
+
+Same question, same reasons, as the page-turn sounds below.
 
 ---
 
