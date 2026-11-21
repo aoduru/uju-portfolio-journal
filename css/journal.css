@@ -133,7 +133,7 @@ body {
 /* ============================================================
    3D stage
    ============================================================ */
-.scene { position: relative; display: grid; min-height: 0; }
+.scene { position: relative; display: grid; min-height: 0; min-width: 0; }
 .stage {
   position: relative;
   display: grid;
@@ -145,8 +145,18 @@ body {
      of the screen. Allowing it to shrink lets the row be the height actually
      available; the book simply overflows its own stage box by a layout amount
      that the transform has already scaled away, so nothing moves on screen.
-     It also makes fitScale() honest -- it measures this box. */
+     It also makes fitScale() honest -- it measures this box.
+
+     min-width: 0 is the same bug on the other axis, and it is the one that
+     made the site unusable on a phone. The book's layout box is 1140px wide
+     (two 570px pages) whatever the scale does on screen, min-width defaults to
+     auto, so the stage came out 1140px wide inside a 393px iPhone -- and the
+     body and the document with it. Mobile Safari does not honour body's
+     overflow:hidden for this: it hands you a 1140px page to pan around inside
+     a 393px window, which is why the book looked off-centre and half cut off
+     there while being perfectly centred on every desktop size. */
   min-height: 0;
+  min-width: 0;
   /* Deep. The leaves swing a full half-page toward the camera, and a short
      perspective turns that into a 2x loom that swallows the chrome. */
   perspective: 2400px;
@@ -226,11 +236,32 @@ body {
   background-color: var(--page);
   box-shadow: inset 0 0 0 1px rgba(46, 38, 33, .09);
 }
+/* The two faces of a leaf are pulled a hair apart in Z, and that is not a
+   nicety -- without it the book is unreadable in Safari.
+
+   backface-visibility:hidden above is the textbook answer and Chrome honours
+   it. WebKit does not, here, because the recto carries NO transform of its own:
+   it never gets a 3D rendering context, so the property is ignored and its
+   back shows through the verso. On an iPhone every spread had the previous
+   page's text sitting over it, mirrored -- the cover's role line through
+   About, About's notes through Case Studies, the Skills chips through Art.
+
+   Chasing the prefix would not have fixed it. The real problem is that recto
+   and verso are EXACTLY coplanar: rotateY(180deg) turns the verso about its
+   own centre and leaves it in the same plane, so the two faces z-fight and
+   which one wins is up to the engine. Half a pixel of separation, each face
+   proud on its own outward side, and the opaque front simply covers the back
+   -- no backface-visibility required. For the verso, local +Z points away from
+   the viewer after the flip, so the same translateZ pushes it the other way.
+
+   0.6px is far under --lift (2px, the gap between stacked leaves), so this
+   cannot reorder a pile. */
+.face--recto { transform: translateZ(0.6px); }
 /* The back of a leaf is the same surface seen from behind, so it is
    pre-flipped. That flip also swaps its local left and right: a turned leaf's
    hinge ends up on the verso's local RIGHT, which is why the two gutter
    gradients below run in opposite directions. */
-.face--verso { transform: rotateY(180deg); border-radius: 9px 2px 2px 9px; }
+.face--verso { transform: rotateY(180deg) translateZ(0.6px); border-radius: 9px 2px 2px 9px; }
 
 /* The gutter. Paper does not meet the spine flat -- it dips, and that dip is
    most of what tells you these two pages belong to ONE book rather than being
