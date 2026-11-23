@@ -980,149 +980,146 @@ h1.display {
    one piece and vw does not track that scale. Here there is no scale: a panel
    is the viewport, so vw is the honest unit. */
 @media (max-width: 700px) {
-  /* ---------- the stage becomes a window ---------- */
+  /* ============================================================
+     A phone gets a DOCUMENT, not the book.
+
+     Two attempts at putting the journal ITSELF on a phone failed, for the
+     same underlying reason, and it is worth writing down so there is not a
+     third. The 3D book could not be made to behave in WebKit -- the one
+     engine that cannot be tested from this machine. The slide pager that
+     replaced it fixed the 3D and then inherited the real problem in a new
+     shape: a FIXED-SIZE PANEL must either crop tall content or shrink the
+     type, and eighteen art pieces will do neither gracefully. It also left
+     the cover framed as an object with ground around it while every other
+     page bled to the screen edge -- two design languages on consecutive
+     screens.
+
+     A flat document has no panels, so none of that arises. The art flows,
+     the sections stack, and navigation is the scroll everyone already knows.
+     This is phase 5 of the original plan, and it is also where "recruiter
+     mode" comes from later: the same flat layout, served on a desktop.
+
+     The 3D scaffold collapses with display:contents. .book-pos, .book and
+     .leaf stop generating boxes -- their fixed --pw/--ph sizes going with
+     them -- so the ten faces become ordinary block children of the stage and
+     stack in DOM ORDER. That order is already reading order: cover, About,
+     Case Studies, Experience, Skills, Art, Contact. No second list to keep
+     in step, and nothing to reorder.
+     ============================================================ */
+
+  /* The document scrolls now, so every rule that pins the desktop viewport
+     has to come off. Without this there is nothing to scroll, and
+     position:sticky below would have no scrollport to stick to. */
+  html, body { height: auto; }
+  body { display: block; overflow: visible; }
+  .scene { display: block; min-height: 0; }
+
   .stage {
-    display: block;
-    position: relative;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: static;
+    place-items: normal;
+    overflow: visible;
     perspective: none;
-    min-height: 0;
-    /* The browser keeps vertical scrolling; this file only ever claims a drag
-       it has already decided is horizontal. */
-    touch-action: pan-y;
+    min-height: 0; height: auto;
+    touch-action: auto;
   }
-  .book-pos {
-    position: absolute; inset: 0;
-    transform: none;
-    transition: none;
-    transform-style: flat;
-  }
-  /* The strip. mobilePager sets the transform; nothing here may fight it. */
-  .book {
-    display: flex;
-    align-items: stretch;
-    width: auto; height: 100%;
-    transform-style: flat;
-    will-change: transform;
-  }
-  /* A leaf stops being a hinged sheet and becomes a pair of panels. */
-  .leaf {
-    position: relative;
-    top: auto; left: auto;
-    width: auto; height: auto;
-    flex: 0 0 auto;
-    display: flex;
-    transform-origin: center;
-    transform-style: flat;
-    will-change: auto;
-  }
+  .book-pos, .book, .leaf { display: contents; }
+
   .face {
-    position: relative;
-    inset: auto;
-    flex: 0 0 100vw;
-    width: 100vw;
-    height: 100%;
+    position: relative; inset: auto;
+    width: auto; height: auto;
     transform: none;
     border-radius: 0;
     box-shadow: none;
-    /* The gutter shadow is a seam between two pages of a spread. There are no
-       spreads here, so it would just be a dark edge on every panel. */
+    backface-visibility: visible;
+    /* The gutter gradient is the seam between the two pages of a spread.
+       There are no spreads here, so it would be a dark stripe on every page. */
     background-image: none;
+    /* Clears the sticky tab row when a tab jumps to a section. */
+    scroll-margin-top: 62px;
   }
   .face--verso { transform: none; border-radius: 0; }
-  /* A page may be taller than a phone. Let it scroll. */
   .face__flat {
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
+    position: relative; inset: auto;
+    width: auto; height: auto;
+    overflow: visible;
     border-radius: 0;
   }
-  /* All three are book furniture with nothing to do in a pager. */
-  .block, .shadow, .sheen { display: none; }
 
-  /* ---------- the covers stay OBJECTS ---------- */
-  /* The one beat that keeps a phone visitor knowing what they are holding:
-     the journal sits on the ground with its shadow instead of bleeding to the
-     edges, and the first slide takes you inside it. The board colour moves
-     from the face to the flat layer, because the face is now the ground. */
-  .face--board {
-    background-color: transparent;
-    box-shadow: none;
-    display: grid;
-    place-items: center;
-    padding: 2vh 11vw;
-  }
-  .face--board > .face__flat {
-    position: relative;
-    inset: auto;
-    /* 37:50 is the page ratio from the drawing brief, and the cover has to
-       keep it or it is not a book. Filling the panel instead gave a 307x600
-       slab -- a phone's proportions, not a journal's. Width-led, so the ratio
-       sets the height and the leftover is ground above and below. */
-    width: 100%; height: auto;
-    aspect-ratio: 37 / 50;
-    max-height: 100%;
-    overflow: hidden;
-    background-color: var(--cover);
-    border-radius: 4px 13px 13px 4px;
-    box-shadow:
-      inset 0 0 0 1px rgba(0, 0, 0, .22),
-      0 2px 4px rgba(46, 38, 33, .22),
-      0 18px 38px rgba(46, 38, 33, .30);
-  }
-  .face--board.face--verso > .face__flat { border-radius: 13px 4px 4px 13px; }
+  /* Book furniture, plus the two position readouts -- all of them answers to
+     questions a scrolling page never raises. */
+  .block, .shadow, .sheen, .hint, #where, .pager-count { display: none; }
 
-  /* ---------- chrome ---------- */
-  /* Five tabs cannot be a side rail on a 393px screen -- they reserved 266px
-     of it. They become a scrolling strip across the top, over the page rather
-     than beside it, and the content below is padded to clear them. */
+  /* ---------- the covers ---------- */
+  /* Front and back keep the cover colour and become the opening and closing
+     blocks of the document: still recognisably a journal, without pretending
+     to be an object resting on a surface. */
+  /* A cover that is only as tall as its text reads as a coloured band, not
+     as the front of a book. Giving it a share of the first screen is what
+     makes the page open on something. */
+  .face--board { background-color: var(--cover); }
+  .face--recto.face--board { min-height: 42vh; display: flex; }
+  .face--recto.face--board > .face__flat { display: flex; width: 100%; }
+  .face--recto.face--board .content--cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* ---------- navigation ---------- */
+  /* order:-1 lifts the tab row above the pages without moving it in the
+     markup -- it lives inside the stage because that is where the desktop
+     layout needs it, on the fore-edge. Sticky, because on a page this long a
+     nav you must scroll back up to reach is not navigation. */
   .tabs {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    bottom: auto;
+    order: -1;
+    position: sticky; top: 0;
+    right: auto; bottom: auto; left: auto;
     transform: none;
     display: flex;
-    gap: .35rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: .4rem .75rem .5rem;
-    z-index: 40;
-    background: linear-gradient(var(--ground) 62%, rgba(141, 166, 179, 0));
+    justify-content: space-between;
+    gap: .25rem;
+    padding: .5rem .6rem;
+    z-index: 50;
+    background: var(--ground);
+    box-shadow: 0 1px 0 rgba(46, 38, 33, .16),
+                0 8px 16px -10px rgba(46, 38, 33, .55);
   }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tabs a, .tabs button { flex: 0 0 auto; }
-
-  /* The desktop hint talks about clicking and arrow keys. A phone gets a page
-     count instead, which is also the "where am I" the plan asks for. */
-  /* Both of these are replaced by .pager-count. The hint is desktop advice --
-     a phone has no click and no arrow keys -- and #where counts the book's six
-     STATES, which on a phone contradicts the ten panels you can actually
-     reach. Two different numbers for "where am I" is worse than none. */
-  .hint { display: none; }
-  #where { display: none; }
-  .pager-count {
+  /* All five fit, so none of them scroll out of sight -- a nav you have to
+     swipe sideways to find "Contact" in is not a nav. Each sizes to its own
+     label rather than to an equal share: equal shares meant every tab was as
+     narrow as "Art" could afford, which broke "Case Studies" onto two lines
+     and left the row uneven. Spread across the width instead, so the short
+     labels give their slack to the long one. */
+  .tabs button {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: .5rem .55rem;
+    font-size: .68rem;
+    letter-spacing: 0;
+    white-space: nowrap;
     text-align: center;
-    margin: 0 0 .5rem;
-    font-size: .78rem;
-    letter-spacing: .04em;
-    color: var(--ink);
-    opacity: .55;
+    border-radius: 7px;
   }
 
   /* ---------- the content, reflowed ---------- */
-  /* Nothing here is trying to squeeze a spread onto a phone any more. The old
-     version of this block shrank every grid to fit a clipped 568px sheet and
-     went as far as hiding the timeline notes outright -- real content, dropped
-     to win 107px. The panel scrolls now, so it can all come back. */
+  /* Nothing here is trying to squeeze a spread onto a phone any more. An
+     older version of this block shrank every grid to fit a clipped 568px
+     sheet and went as far as hiding the timeline notes outright -- real
+     content, dropped to win 107px. The page scrolls now, so it all comes
+     back, and the sticky tab row keeps its own clearance rather than every
+     page paying for it in padding. */
   .content {
-    padding: 3.1rem 1.25rem 2rem;   /* the top value clears the tab strip */
+    padding: 2rem 1.25rem;
   }
   .face--recto .content, .face--verso .content {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
   }
-  .content--cover { padding: 2.2rem 1.6rem; height: 100%; }
-  .content--page  { padding-top: 3.1rem; padding-bottom: 2rem; }
+  .content--cover { padding: 2.6rem 1.5rem 3rem; height: auto; }
+  .content--page  { padding-top: 2rem; padding-bottom: 2rem; }
 
   .display { font-size: 1.75rem; }
   .content--page .display { font-size: 1.75rem; }
@@ -1141,9 +1138,9 @@ h1.display {
   .contents-grid--half .plate__shot { height: 190px; }
   .contents-grid--half .plate::before { width: 78px; height: 21px; top: -9px; }
 
-  /* Art: two across, not three. 353px of usable width over three columns is a
-     110px tile, which is smaller than the thumbnails are sharp at. The page
-     scrolls, so height is no longer the thing being rationed. */
+  /* Art: two across, not three. 353px of usable width over three columns is
+     a 110px tile, smaller than the thumbnails are sharp at. Nothing rations
+     height any more, so every piece is simply there, in full. */
   .content--art { display: block; height: auto; }
   .content--art .stickersheet {
     grid-template-rows: none;

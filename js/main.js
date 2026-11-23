@@ -30,33 +30,36 @@
      echoed here rather than a second guess at a width. Watched rather than
      read once, so rotating a phone or dragging a window across the breakpoint
      swaps cleanly instead of leaving half of each. */
-  var pager = new MobilePager(engine, {
-    blocked: function () { return card.isOpen(); }
-  });
-  pager.attachCounter(document.getElementById('pagerCount'));
-
+  var flat  = new FlatPage(engine);
   var phone = window.matchMedia('(max-width: 700px)');
-  function decide() { pager.setActive(phone.matches); }
+  function decide() { flat.setActive(phone.matches); }
   if (phone.addEventListener) phone.addEventListener('change', decide);
   else phone.addListener(decide);          /* Safari < 14 */
   decide();
 
-  window.book  = engine;
-  window.card  = card;
-  window.pager = pager;
+  window.book = engine;
+  window.card = card;
+  window.flat = flat;
 
   /* ---------- the tabs, and the wordmark ---------- */
+  /* One row of tabs, two meanings: on a desktop it turns the book to that
+     spread, on a phone it scrolls to that section. The markup does not know
+     the difference and should not have to. */
   var links = Array.prototype.slice.call(document.querySelectorAll('[data-goto]'));
   links.forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      engine.goToPage(a.dataset.goto);
+      if (flat.active) flat.goToPage(a.dataset.goto);
+      else engine.goToPage(a.dataset.goto);
     });
   });
 
   /* The cover has no tab, so the wordmark is what points at it. */
   var home = document.getElementById('home');
-  if (home) home.addEventListener('click', function () { engine.goTo(0); });
+  if (home) home.addEventListener('click', function () {
+    if (flat.active) flat.toTop();
+    else engine.goTo(0);
+  });
 
   /* Click the surface around the book to shut it. The book sits on a desk, so
      clicking the desk to put it down is behaviour people already expect -- and
@@ -67,11 +70,10 @@
      as well, or jumping to a section would immediately undo itself. */
   stage.addEventListener('click', function (e) {
     if (card.isOpen()) return;
-    /* There is no surface around the book on a phone -- the page IS the
-       screen -- and the pager reads the same clicks as edge taps to page
-       forward and back. Without this, every one of those taps would also
-       slam the book shut. */
-    if (pager.active) return;
+    /* A phone has no surface around the book, because there is no book --
+       the pages ARE the document. Shutting it would mean scrolling the
+       reader somewhere they did not ask to go. */
+    if (flat.active) return;
     if (e.target.closest('#bookpos, #tabs')) return;
     engine.goTo(0);
   });
@@ -106,7 +108,11 @@
   var start = (location.hash || '').slice(1);
   if (start) {
     var parts = start.split('/');
-    engine.goToPage(parts[0], false, false);
+    /* Both modes answer the same address. The book turns to the spread; the
+       flat page jumps to the section, without smooth scrolling, because an
+       animated scroll on arrival looks like the page loaded wrong. */
+    if (flat.active) flat.goToPage(parts[0], false);
+    else engine.goToPage(parts[0], false, false);
     if (parts[1]) card.openBySlug(parts[0], parts[1], { animate: false });
   }
 
@@ -123,6 +129,10 @@
   window.addEventListener('hashchange', function () {
     var parts = (location.hash || '').slice(1).split('/');
     var slug  = parts[1];
+    /* A bare section address scrolls the flat page. A card's address must
+       NOT, or opening a case study -- which pushes "#case-studies/<slug>" --
+       would yank the page out from under the card as it flies open. */
+    if (flat.active && parts[0] && !slug) flat.goToPage(parts[0]);
     if (!slug) { if (card.isOpen()) card.close(); return; }
     if (card.isOpen() && card.key === parts[0] + '/' + slug) return;
     card.openBySlug(parts[0], slug, { push: false });
