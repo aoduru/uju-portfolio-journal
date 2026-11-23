@@ -955,39 +955,216 @@ h1.display {
   color: var(--ink-soft);
 }
 
+/* ============================================================
+   PHONES — the pager, not the book
+   ============================================================
+   A phone gets the ten page faces laid end to end and slid through
+   horizontally, the way Apple Books does in its slide mode. js/mobilePager.js
+   drives the track; everything below is the re-layout.
+
+   Reading order is free. The faces in DOM order are leaf0 recto, leaf0 verso,
+   leaf1 recto, leaf1 verso, ... which is cover, About left, About right, Case
+   Studies left, and so on -- exactly the order you would read them. So the
+   book's own structure IS the running order and nothing has to be kept in step.
+
+   NO 3D HERE AT ALL. Not a simplification for its own sake: it is what makes
+   the phone reliable. Every WebKit problem this project has hit -- the faces
+   z-fighting through each other, backface-visibility being ignored -- lives in
+   preserve-3d, and a flat translate has none of it. It is also why the page
+   can simply SCROLL when it is taller than the screen, which the book could
+   never do: "pages clip, they never scroll" is a rule about a fixed 570x770
+   box being scaled, and there is no such box here.
+
+   vw is correct in this block and nowhere else in this file. The hard rule at
+   the top forbids viewport units INSIDE a page, because the book is scaled as
+   one piece and vw does not track that scale. Here there is no scale: a panel
+   is the viewport, so vw is the honest unit. */
 @media (max-width: 700px) {
-  .cover-art { height: 58%; opacity: .9; }
+  /* ---------- the stage becomes a window ---------- */
+  .stage {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    perspective: none;
+    min-height: 0;
+    /* The browser keeps vertical scrolling; this file only ever claims a drag
+       it has already decided is horizontal. */
+    touch-action: pan-y;
+  }
+  .book-pos {
+    position: absolute; inset: 0;
+    transform: none;
+    transition: none;
+    transform-style: flat;
+  }
+  /* The strip. mobilePager sets the transform; nothing here may fight it. */
+  .book {
+    display: flex;
+    align-items: stretch;
+    width: auto; height: 100%;
+    transform-style: flat;
+    will-change: transform;
+  }
+  /* A leaf stops being a hinged sheet and becomes a pair of panels. */
+  .leaf {
+    position: relative;
+    top: auto; left: auto;
+    width: auto; height: auto;
+    flex: 0 0 auto;
+    display: flex;
+    transform-origin: center;
+    transform-style: flat;
+    will-change: auto;
+  }
+  .face {
+    position: relative;
+    inset: auto;
+    flex: 0 0 100vw;
+    width: 100vw;
+    height: 100%;
+    transform: none;
+    border-radius: 0;
+    box-shadow: none;
+    /* The gutter shadow is a seam between two pages of a spread. There are no
+       spreads here, so it would just be a dark edge on every panel. */
+    background-image: none;
+  }
+  .face--verso { transform: none; border-radius: 0; }
+  /* A page may be taller than a phone. Let it scroll. */
+  .face__flat {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 0;
+  }
+  /* All three are book furniture with nothing to do in a pager. */
+  .block, .shadow, .sheen { display: none; }
 
+  /* ---------- the covers stay OBJECTS ---------- */
+  /* The one beat that keeps a phone visitor knowing what they are holding:
+     the journal sits on the ground with its shadow instead of bleeding to the
+     edges, and the first slide takes you inside it. The board colour moves
+     from the face to the flat layer, because the face is now the ground. */
+  .face--board {
+    background-color: transparent;
+    box-shadow: none;
+    display: grid;
+    place-items: center;
+    padding: 2vh 11vw;
+  }
+  .face--board > .face__flat {
+    position: relative;
+    inset: auto;
+    /* 37:50 is the page ratio from the drawing brief, and the cover has to
+       keep it or it is not a book. Filling the panel instead gave a 307x600
+       slab -- a phone's proportions, not a journal's. Width-led, so the ratio
+       sets the height and the leftover is ground above and below. */
+    width: 100%; height: auto;
+    aspect-ratio: 37 / 50;
+    max-height: 100%;
+    overflow: hidden;
+    background-color: var(--cover);
+    border-radius: 4px 13px 13px 4px;
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, .22),
+      0 2px 4px rgba(46, 38, 33, .22),
+      0 18px 38px rgba(46, 38, 33, .30);
+  }
+  .face--board.face--verso > .face__flat { border-radius: 13px 4px 4px 13px; }
 
-  /* The sheet is min(520px, 60vh) here -- roughly 380px of usable height on a
-     375x812 phone -- and .face__flat still clips. Every grid below is retuned
-     to that budget rather than allowed to run off the bottom of the page. */
-  .content--page { padding-top: 1.6rem; }
-  .contents-grid { gap: .7rem .8rem; }
-  .plate__shot   { height: 56px; }
-  .plate::before { width: 42px; height: 14px; }
+  /* ---------- chrome ---------- */
+  /* Five tabs cannot be a side rail on a 393px screen -- they reserved 266px
+     of it. They become a scrolling strip across the top, over the page rather
+     than beside it, and the content below is padded to clear them. */
+  .tabs {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    bottom: auto;
+    transform: none;
+    display: flex;
+    gap: .35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: .4rem .75rem .5rem;
+    z-index: 40;
+    background: linear-gradient(var(--ground) 62%, rgba(141, 166, 179, 0));
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs a, .tabs button { flex: 0 0 auto; }
 
-  /* The column counts that used to live here (six, then five, then four) were
-     all for ONE sheet carrying all eighteen pieces. The spread splits them
-     nine and nine, so 3x3 is already the right shape and only the gap and the
-     tape need to come down at this size. Phones get a flat page of their own
-     in any case -- this query is a holding position until that lands. */
-  .stickersheet    { gap: .35rem; }
-  .art-piece       { padding: 3px; }
-  /* Tape scaled to the smaller piece, or it covers the art. */
-  .art-piece::before, .art-piece::after { width: 17px; height: 7px; }
-  .art-piece::before { top: -2px; left: -4px; }
-  .art-piece::after  { bottom: -2px; right: -4px; }
+  /* The desktop hint talks about clicking and arrow keys. A phone gets a page
+     count instead, which is also the "where am I" the plan asks for. */
+  /* Both of these are replaced by .pager-count. The hint is desktop advice --
+     a phone has no click and no arrow keys -- and #where counts the book's six
+     STATES, which on a phone contradicts the ten panels you can actually
+     reach. Two different numbers for "where am I" is worse than none. */
+  .hint { display: none; }
+  #where { display: none; }
+  .pager-count {
+    text-align: center;
+    margin: 0 0 .5rem;
+    font-size: .78rem;
+    letter-spacing: .04em;
+    color: var(--ink);
+    opacity: .55;
+  }
 
-  .timeline { grid-template-columns: 1fr; gap: .5rem; }
-  .tl-note  { font-size: .8rem; }
-  /* Four entries with a line each is ~675px of content against a 568px sheet
-     even on a tall phone, so on phones Experience falls back to the spine --
-     dates, role, employer -- and the toolbox carries the skills. Keeping just
-     the current role's line still overran by 107px at 375x812. Measured. */
-  .tl-note { display: none; }
-  .toolbox__set li { font-size: .68rem; padding: .13rem .4rem; }
-  .toolbox__set    { gap: .25rem .3rem; margin-bottom: .45rem; }
+  /* ---------- the content, reflowed ---------- */
+  /* Nothing here is trying to squeeze a spread onto a phone any more. The old
+     version of this block shrank every grid to fit a clipped 568px sheet and
+     went as far as hiding the timeline notes outright -- real content, dropped
+     to win 107px. The panel scrolls now, so it can all come back. */
+  .content {
+    padding: 3.1rem 1.25rem 2rem;   /* the top value clears the tab strip */
+  }
+  .face--recto .content, .face--verso .content {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .content--cover { padding: 2.2rem 1.6rem; height: 100%; }
+  .content--page  { padding-top: 3.1rem; padding-bottom: 2rem; }
+
+  .display { font-size: 1.75rem; }
+  .content--page .display { font-size: 1.75rem; }
+  .lede { font-size: .95rem; max-width: none; }
+
+  /* Case studies: the two panels stop being a fixed pair anchored to the
+     bottom of a fixed page and become an ordinary stacked list. */
+  .content--cases { display: block; height: auto; }
+  .contents-grid--half {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 1.5rem;
+    margin: 1.2rem 0 0;
+  }
+  .contents-grid--half .plate__shot { height: 190px; }
+  .contents-grid--half .plate::before { width: 78px; height: 21px; top: -9px; }
+
+  /* Art: two across, not three. 353px of usable width over three columns is a
+     110px tile, which is smaller than the thumbnails are sharp at. The page
+     scrolls, so height is no longer the thing being rationed. */
+  .content--art { display: block; height: auto; }
+  .content--art .stickersheet {
+    grid-template-rows: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem .55rem;
+  }
+  .content--art .art-piece,
+  .content--art .art-piece__shot { height: auto; }
+  .stickersheet { margin: 1rem 0 0; }
+  .art-piece { padding: 4px; }
+  .art-piece::before, .art-piece::after { width: 22px; height: 9px; }
+  .art-piece::before { top: -3px; left: -5px; }
+  .art-piece::after  { bottom: -3px; right: -5px; }
+
+  /* Experience: one column, and the notes come BACK. They were being hidden
+     to save height on a page that could not scroll. */
+  .timeline { grid-template-columns: 1fr; gap: .7rem; }
+  .tl-note  { display: block; font-size: .82rem; }
+
+  .toolbox__set li { font-size: .74rem; padding: .16rem .45rem; }
+  .toolbox__set    { gap: .3rem .35rem; margin-bottom: .6rem; }
   .case-facts { grid-template-columns: 1fr; gap: .5rem; }
 }
 

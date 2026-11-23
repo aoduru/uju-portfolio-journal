@@ -25,8 +25,25 @@
   var engine = new BookEngine(book, {
     blocked: function () { return card.isOpen(); }
   });
-  window.book = engine;
-  window.card = card;
+  /* ---------- phone or book ----------
+     One source of truth for which it is, and it is the stylesheet's breakpoint
+     echoed here rather than a second guess at a width. Watched rather than
+     read once, so rotating a phone or dragging a window across the breakpoint
+     swaps cleanly instead of leaving half of each. */
+  var pager = new MobilePager(engine, {
+    blocked: function () { return card.isOpen(); }
+  });
+  pager.attachCounter(document.getElementById('pagerCount'));
+
+  var phone = window.matchMedia('(max-width: 700px)');
+  function decide() { pager.setActive(phone.matches); }
+  if (phone.addEventListener) phone.addEventListener('change', decide);
+  else phone.addListener(decide);          /* Safari < 14 */
+  decide();
+
+  window.book  = engine;
+  window.card  = card;
+  window.pager = pager;
 
   /* ---------- the tabs, and the wordmark ---------- */
   var links = Array.prototype.slice.call(document.querySelectorAll('[data-goto]'));
@@ -50,6 +67,11 @@
      as well, or jumping to a section would immediately undo itself. */
   stage.addEventListener('click', function (e) {
     if (card.isOpen()) return;
+    /* There is no surface around the book on a phone -- the page IS the
+       screen -- and the pager reads the same clicks as edge taps to page
+       forward and back. Without this, every one of those taps would also
+       slam the book shut. */
+    if (pager.active) return;
     if (e.target.closest('#bookpos, #tabs')) return;
     engine.goTo(0);
   });

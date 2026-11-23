@@ -60,6 +60,11 @@
     this.reduced = global.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     this._posedShut  = true;    // what the book's pose currently IS
+    /* On a phone the book is replaced by a flat pager (mobilePager.js).
+       The engine keeps doing the bookkeeping -- index, routes, history --
+       and stops touching the DOM, because its Web Animations on .leaf would
+       override the pager's CSS and its gestures would fight the drag. */
+    this.enabled     = true;
     this._blockTimers = [];
 
     this._bind();
@@ -199,8 +204,54 @@
     return 'translateZ(' + this._zFor(i, turned) + 'px) rotateY(' + (turned ? -180 : 0) + 'deg)';
   };
 
+  /* Standing the 3D down has to UNDO it, not just stop driving it: a leaf
+     keeps whatever inline transform its last layout left, and a finished
+     Web Animation keeps holding its end value. Both are cleared here so the
+     pager's stylesheet is the only thing positioning anything. */
+  BookEngine.prototype.setEnabled = function (on) {
+    on = !!on;
+    if (on === this.enabled) return;
+    this.enabled = on;
+
+    if (!on) {
+      this._blockTimers.forEach(clearTimeout);
+      this._blockTimers.length = 0;
+      this.leaves.forEach(function (leaf) {
+        if (leaf.getAnimations) leaf.getAnimations().forEach(function (a) { a.cancel(); });
+        leaf.style.transform = '';
+        /* Every face is reachable in a pager, so nothing stays hidden from
+           the tab order the way a turned-away page does. */
+        Array.prototype.forEach.call(leaf.querySelectorAll('.face'), function (f) {
+          f.removeAttribute('aria-hidden');
+          Array.prototype.forEach.call(
+            f.querySelectorAll('a, button, [tabindex]'),
+            function (el) { el.tabIndex = 0; });
+        });
+      });
+      this.stage.style.removeProperty('--scale');
+      this.pos.style.removeProperty('--voff');
+      this.root.classList.remove('is-open', 'blk-l', 'blk-r');
+      return;
+    }
+
+    /* Coming back: the cached shadow and recentre offsets were measured
+       against a stage that has since changed shape, so they are thrown away
+       and taken again. */
+    this._shyShut = this._shyOpen = undefined;
+    this.layout(false);
+  };
+
   BookEngine.prototype.layout = function (animate) {
     var self = this;
+    /* Disabled: announce the move and change nothing. book:change is what the
+       chrome and the pager both listen to, so the route stays live even while
+       the 3D is stood down. */
+    if (!this.enabled) {
+      this.root.dispatchEvent(new CustomEvent('book:change', {
+        detail: { index: this.index, page: this.pages[this.index], total: this.N + 1 }
+      }));
+      return;
+    }
     var shut = (this.index === 0 || this.index === this.N);
     var turning = this.leaves.some(function (l, i) {
       return (l.dataset.turned === 'true') !== (i < self.index);
@@ -366,6 +417,7 @@
        plates and art pieces, and without this guard every click meant to open
        a card would also turn the spread out from under it. */
     this.root.addEventListener('click', function (e) {
+      if (!self.enabled) return;
       if (self.opts.blocked && self.opts.blocked()) return;
       if (e.target.closest('a, button, [tabindex], input, select, textarea')) return;
       self.next();
@@ -422,7 +474,7 @@
        scroll aimed just past its edge should still turn the page. */
     var acc = 0, lock = false;
     this.stage.addEventListener('wheel', function (e) {
-      if (lock) return;
+      if (!self.enabled || lock) return;
       if (self.opts.blocked && self.opts.blocked()) return;
       acc += e.deltaY;
       if (Math.abs(acc) > 110) {
@@ -436,6 +488,7 @@
        left and right; the old top-bound pad swiped up and down. */
     var x0 = null;
     this.stage.addEventListener('touchstart', function (e) {
+      if (!self.enabled) return;
       x0 = e.touches[0].clientX;
     }, { passive: true });
     this.stage.addEventListener('touchend', function (e) {
@@ -454,6 +507,7 @@
        swapping in, a pane being dragged, the device rotating. */
     if (global.ResizeObserver) {
       new ResizeObserver(function () {
+        if (!self.enabled) return;
         var shut = (self.index === 0 || self.index === self.N);
         var fit  = self.fitScale();
         self.stage.style.setProperty('--scale',
