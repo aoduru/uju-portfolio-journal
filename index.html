@@ -105,7 +105,8 @@
             <div class="face__flat">
               <div class="content content--page content--cases">
                 <h2 class="display">Case Studies</h2>
-                <p class="lede lede--tight">Four projects, each with the decision that mattered.</p>
+                <p class="lede lede--tight">Three projects from my work at Apple, and one in progress.</p>
+                <p class="case-disclaimer">Work done at Apple. Details are changed or left out for confidentiality. Views are my own.</p>
 
                 <!-- The grid is the contents page; the detail opens as a card
                      over the book. Each case's full text sits in the .case-body
@@ -113,22 +114,40 @@
                      here with JS off. cardOverlay.js only moves it. -->
                 <ul class="contents-grid contents-grid--half">
                   <li>
-                    <button class="plate" type="button" data-case="portal-redux" aria-haspopup="dialog">
+                    <button class="plate" type="button" data-case="repro-device" aria-haspopup="dialog">
                       <span class="plate__shot" style="--c:var(--mauve)"></span>
-                      <span class="plate__title">Portal, rebuilt</span>
-                      <span class="plate__meta">Design system</span>
+                      <span class="plate__title">The repro device</span>
+                      <span class="plate__meta">Developer tooling</span>
                     </button>
-                    <div class="case-body" id="case-portal-redux" hidden>
+                    <div class="case-body" id="case-repro-device" hidden>
                       <dl class="case-facts">
-                        <div><dt>Role</dt><dd class="ph">your part in it</dd></div>
-                        <div><dt>Constraints</dt><dd class="ph">time, scope, what you could not change</dd></div>
-                        <div><dt>Shipped</dt><dd class="ph">what actually went out</dd></div>
-                        <div><dt>Moved</dt><dd class="ph">the number that changed</dd></div>
+                        <div><dt>Role</dt><dd>Sole designer and author · Software engineer in test, RealityKit quality</dd></div>
+                        <div><dt>Team</dt><dd>Solo project within a small QA team</dd></div>
+                        <div><dt>Tools</dt><dd>Claude Code · Python · Bash · a remote test-device service · our CI pipeline · our team's automation platform · Xcode</dd></div>
+                        <div><dt>Timeframe</dt><dd>May → Nov 2026 · a design plus 8 iterations, then a scheduled job</dd></div>
                       </dl>
                       <div class="case-prose">
-                        <p class="ph">Placeholder &mdash; the situation in two or three sentences: what
-                          existed, who it failed, and why it was worth changing.</p>
-                        <p class="ph">Placeholder &mdash; the decision that mattered, and what it cost.</p>
+                        <h3>Problem</h3>
+                        <p>When an automated test run flags a regression in a pre-release RealityKit build, someone has to reproduce it on a matching device running that exact build: a test owner, an integrator working out which change broke things, or the engineer assigned the bug. Setting up devices by hand took too long, so triaging bugs on these devices started late.</p>
+                        <h3>Solution</h3>
+                        <p>An AI-assisted tool that turns a regression report into a verified device ready to debug. It finds the matching pre-release build, reserves and prepares a device, installs the build, and proves the right frameworks are being used before calling the device ready. Then it hands over a short report on how to attach from Xcode. On top of it, a scheduled job sets up one verified device per platform on the first business day of each test cycle and posts it where the team already tracks the build, so a device is waiting before triage starts.</p>
+                        <h3>Challenges</h3>
+                        <ol><li><strong>Validation happened on real, shared devices.</strong> Every test took real time on shared devices. As a result, I set up dry runs for my validations in staged rollouts.</li><li><strong>A tool I run became a job that runs alone.</strong> → <em>Every step works unattended, cleans up after itself, and stops at a fixed time.</em></li><li><strong>The tools kept changing underneath me.</strong> The framework source was retired mid-project, and file naming changed. → <em>I rebuilt how builds are found, by type rather than name, with tests on real samples.</em></li></ol>
+                        <h3>Research</h3>
+                        <p><strong>Method:</strong> I ran the command-line tools against live remote devices, timed each manual step, and read the CI lab's device-setup scripts. Before building the scheduled job, I compared when past test runs started and finished with when triage actually begins. I also ran a devil's-advocate AI review of my own design before building the riskiest parts, and incorporated feedback and advice from my teammates.</p>
+                        <div class="case-table"><table><thead><tr><th>Insight</th><th>→ Action</th></tr></thead><tbody><tr><td><strong>A cycle starts when testing actually begins</strong>, not always on the listed date</td><td>The job anchors on when testing started and counts forward to the next business day, skipping weekends and holidays</td></tr><tr><td><strong>Engineers want the device, not the logs</strong>, in the place they already look</td><td>The report leads with how to attach to the device, and the job posts it on the build's existing tracking page</td></tr></tbody></table></div>
+                        <h3>Key decision</h3>
+                        <p><strong>Where should a repro device come from, so that it is ready when triage starts?</strong></p>
+                        <div class="case-table"><table><thead><tr><th>Option</th><th>Trade-off</th></tr></thead><tbody><tr><td>A. Keep the device the CI test ran on</td><td>The exact failing state, but it sits idle for days until triage starts. With limited devices, this is not ideal.</td></tr><tr><td>B. Re-run the tests on the first triage morning</td><td>Fresh on the right day, but a full test run when one device is needed, on timing triage doesn't control</td></tr><tr><td><strong>C. Set up a fresh device with the same build on the first triage morning (chosen)</strong></td><td>A device built for triage, not a leftover, using the same tool as the by-hand path</td></tr></tbody></table></div>
+                        <p><strong>Why C:</strong> the goal was a device that's ready <em>when people start testing a new build</em>, not one held from when the tests ended. C lines up with the triage day, adds no extra test runs, and reuses the skill I created that the team already runs by hand. It trades the failing device's exact state for a fresh device on the same build, which is what triage needs most days. One hard rule came with it: if a device isn't ready by the start of the working day, the job reports why and stops instead of finishing late.</p>
+                        <h3>Build &amp; test</h3>
+                        <p><strong>Milestones:</strong> v0 was a paper design, and on its first live test all 6 commands were rejected, so from v1 on I built against the real tools. v3 ran end to end and was merged. v4–5 hardened it, and v6 rebuilt it on our CI pipeline. v7 regrouped the menu by task, and v8 added the combined build package, team sharing and one-line commands. Last, the scheduled job: dry runs, then one device, then all physical platforms.</p>
+                        <ul><li>One of the main considerations I had when testing this job was how easy to use it is. I wanted to make sure that anyone could take a look at the documentation and use these repro devices without much effort<ul><li>As a result, a lot of my testing focused on going through entire user flows.</li></ul></li></ul>
+                        <h3>Outcomes</h3>
+                        <ol><li><strong>~35 minutes</strong> from a regression report to a verified, shareable repro device. By hand: an estimated half a day or more.</li><li><strong>Devices waiting on day one.</strong> A scheduled job sets up a verified device per platform (tvOS, iOS, visionOS, macOS) before triage starts. In a full trial run, 4 devices came up in parallel in ~45 minutes.</li><li><strong>Shipped to the team.</strong> One combined build package made installs about <strong>twice as fast</strong> <em>(measured)</em>, and I fed 5 improvements back to the platform owners.</li></ol>
+                        <div class="case-table"><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Time per repro</td><td>~4–8 h <em>(est.)</em></td><td>~35 min <em>(one measured run, earlier version)</em></td></tr><tr><td>Hands-on time</td><td>~3 h <em>(est.)</em></td><td>~5 min <em>(est.)</em></td></tr><tr><td>Human steps</td><td>~10, across 5 tools</td><td>3 touchpoints</td></tr><tr><td>First triage morning</td><td>someone sets a device up after arriving</td><td>one per platform, ready before the team starts <em>(proven in trial runs)</em></td></tr><tr><td>Installing a build</td><td>many separate packages</td><td>one package, about 2× faster <em>(measured)</em></td></tr><tr><td>Handoff</td><td>result files</td><td>a live device to attach to from Xcode</td></tr></tbody></table></div>
+                        <h3>Reflection</h3>
+                        <p>This was one of my more design-heavy projects at Apple. The users were engineers on my team and adjacent teams, and I put a lot of effort into making the tool easy to pick up without help. If I were to do this again, I'd put it in front of teammates much earlier.</p>
                       </div>
                       <figure class="case-margin">
                         <div class="case-margin__slot" aria-hidden="true"></div>
@@ -137,22 +156,48 @@
                     </div>
                   </li>
                   <li>
-                    <button class="plate" type="button" data-case="one-grammar" aria-haspopup="dialog">
+                    <button class="plate" type="button" data-case="rcp-automation" aria-haspopup="dialog">
                       <span class="plate__shot" style="--c:var(--rose)"></span>
-                      <span class="plate__title">One grammar</span>
-                      <span class="plate__meta">Component language</span>
+                      <span class="plate__title">Reality Composer Pro Automation</span>
+                      <span class="plate__meta">CI pipeline</span>
                     </button>
-                    <div class="case-body" id="case-one-grammar" hidden>
+                    <div class="case-body" id="case-rcp-automation" hidden>
                       <dl class="case-facts">
-                        <div><dt>Role</dt><dd class="ph">your part in it</dd></div>
-                        <div><dt>Constraints</dt><dd class="ph">time, scope, what you could not change</dd></div>
-                        <div><dt>Shipped</dt><dd class="ph">what actually went out</dd></div>
-                        <div><dt>Moved</dt><dd class="ph">the number that changed</dd></div>
+                        <div><dt>Role</dt><dd>Designed, built and operate the pipeline · wrote the portal UI tests and the rendering checks</dd></div>
+                        <div><dt>Team</dt><dd>Solo pipeline work, with the app's QA team and engineers</dd></div>
+                        <div><dt>Tools</dt><dd>Swift · XCUITest · Core Image image comparison · shell scripting · a CI server · our team's automation platform · Xcode</dd></div>
+                        <div><dt>Timeframe</dt><dd>Jul → Nov 2026 · 3 phases, then rendering checks and an automation trigger</dd></div>
                       </dl>
                       <div class="case-prose">
-                        <p class="ph">Placeholder &mdash; the situation in two or three sentences: what
-                          existed, who it failed, and why it was worth changing.</p>
-                        <p class="ph">Placeholder &mdash; the decision that mattered, and what it cost.</p>
+                        <h3>Problem</h3>
+                        <p>Reality Composer Pro 3 is the app creators use to author spatial content, and it runs on RealityKit. Nothing automatically checked the app against new RealityKit builds, so breakages reached it late. This led to increased triage time for bisecting and resolving bugs because bugs were found after they reached the build, not as the changes landed. As a result, bugs from RealityKit could reach developers using Reality Composer Pro.</p>
+                        <p>Verifying bugs required hand-installing a pre-release framework on your own Mac, per build, per person, which was increasingly eating up time with more and more tests being added for the app.</p>
+                        <h3>Solution</h3>
+                        <p>A self-serve CI pipeline that tests the app against any pre-release RealityKit with one command. It installs the chosen build on CI Macs, verifies the app actually loaded it, builds the app, and runs 800+ UI tests in parallel, with a linked run as sign-off evidence. Opt-in rendering checks compare what about 50 tests draw against reference images.</p>
+                        <h3>My role</h3>
+                        <ul><li>Walked the manual process and traced where the framework has to be installed</li><li>Designed and built the pipeline: install, verify, build, test, in parallel across CI Macs</li><li>Wrote the portal authoring UI tests and a reusable inspector test API</li><li>Added opt-in rendering checks to about 50 UI tests, with reference images per display scale</li><li>Built a job that starts the pipeline and reports the result with no one at the keyboard</li><li>Operate it as the sign-off owner; wrote the self-serve script and team docs</li></ul>
+                        <h3>Challenges</h3>
+                        <ol><li><strong>A non-standard build setup.</strong> The standard test lab needs a different build path than what other applications use.*</li><li><strong>The install could silently miss.</strong> A wrong location or the wrong build installed nothing, and the tests still ran. → A run could test the stock framework while looking like a pass, so I had to be meticulous from the start when planning out how to set up the pipeline.</li><li><strong>Same app, different pixels.</strong> CI machines differ in display scale and color profile. → <em>One reference image per test would fail on some machines, and a naive pixel diff reported differences that weren't there.</em></li></ol>
+                        <h3>Research</h3>
+                        <p><strong>Method:</strong> I did the manual setup end to end and traced where the app loads its frameworks from, confirmed in a real run which frameworks it actually loaded, and worked through the design with partner teams. For the rendering checks, I captured the same scenes on different CI machines and across retries, and compared the images raw and color-managed.</p>
+                        <div class="case-table"><table><thead><tr><th>Insight</th><th>→ Action</th></tr></thead><tbody><tr><td>The framework versions had to be installed <strong>where the app actually loads them from</strong></td><td>Install there, check that something installed, and confirm which framework the app loaded</td></tr><tr><td>Picking builds by <strong>release name</strong> would break every release cycle</td><td>Pick by type instead; the next cycle needed <strong>zero script changes</strong></td></tr><tr><td><strong>Display scale changes the image; color profile only changes raw pixels</strong></td><td>One reference image per display scale, compared color-managed. Because "stable" isn't "correct", I checked every reference image by eye before accepting it</td></tr></tbody></table></div>
+                        <h3>Key decision</h3>
+                        <p><strong>Build the check on our own CI first, or go straight into the standard test lab?</strong></p>
+                        <div class="case-table"><table><thead><tr><th>Option</th><th>Trade-off</th></tr></thead><tbody><tr><td><strong>A. Our CI first, the lab second (chosen)</strong></td><td>A working check in weeks; less coordination</td></tr><tr><td>B. Standard test lab first</td><td>The long-term home, but it needs a different build path</td></tr><tr><td>C. A faster setup that skips verifying the installed framework</td><td>Looks green, but could be testing the stock RealityKit: a false green</td></tr></tbody></table></div>
+                        <p><strong>Why A:</strong> starting in the lab meant a longer path before any check ran. Shipping on CI first got a working check quickly, and nearly all of it (packaging, framework install, test wiring) carries over to the lab. I rejected C outright: a green run that tested the wrong thing is worse than no run.</p>
+                        <p><strong>The same thinking for rendering checks:</strong> I weighed a heavier visual-review service, manual review, and the image comparer already in the codebase, and chose the comparer. It's deterministic, free per run, matches the team's other image tests, and reports through results the pipeline already publishes. It's opt-in, so nobody else's runs change.</p>
+                        <h3>Build &amp; test</h3>
+                        <p><strong>Milestones</strong></p>
+                        <div class="case-table"><table><thead><tr><th>Phase</th><th>What changed along the way</th></tr></thead><tbody><tr><td>A · Portal authoring tests</td><td>Building a material through the UI was brittle, so I switched to opening a real portal sample project, closer to how creators work</td></tr><tr><td>B · The pipeline</td><td>Each failed run informed new design changes (see more below)</td></tr><tr><td>C · Into the standard lab</td><td>Many packaging iterations over two weeks; the lab submission is next</td></tr><tr><td>D · Rendering checks</td><td>Kept the comparison tolerance consistent with the team's other image tests</td></tr><tr><td>E · Automation trigger</td><td>The script is interactive, so I built a non-interactive job that kicks off with each test cycle</td></tr></tbody></table></div>
+                        <p><strong>Red runs → what changed</strong></p>
+                        <div class="case-table"><table><thead><tr><th>What failed</th><th>What I changed</th></tr></thead><tbody><tr><td>Ran out of space mid-install</td><td>Moved the install to a disk with room</td></tr><tr><td>Two build variants were indistinguishable</td><td>Added a parameter to check each separately</td></tr><tr><td>Time limits hit</td><td>Resized the budgets to the real run</td></tr><tr><td>Setup errors for new users</td><td>Fixed the script's defaults</td></tr></tbody></table></div>
+                        <h3>Outcomes</h3>
+                        <ol><li><strong>800+ UI tests in under 2 hours</strong> against a pre-release RealityKit, started with one command <em>(measured)</em>.</li><li><strong>A five-step manual process per person turned into one command.</strong></li><li><strong>50 UI tests can compare the viewport against reference images at both display scales (opt-in), passing on both shipping and pre-release RealityKit.</strong></li></ol>
+                        <div class="case-table"><table><thead><tr><th></th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Checking a new build</td><td>5 manual steps, per person, per build</td><td>One command</td></tr><tr><td>Coverage per check</td><td>Whatever someone ran by hand</td><td>800+ UI tests in under 2 hours <em>(measured)</em></td></tr><tr><td>Rendering</td><td>not checked; a pass meant the app ran</td><td>~50 tests compare against reference images</td></tr><tr><td>Silent framework install failure</td><td>possible, looked like a pass</td><td>fails the run</td></tr></tbody></table></div>
+                        <p><strong>Caught before release:</strong> several pre-release regressions (build, stability and asset compatibility), each confirmed with runs with and without the new build.</p>
+                        <p><strong>Where it stands:</strong> the CI gate is live, the rendering checks are merged, and the automation trigger runs the pipeline every test cycle. Next is the lab submission.</p>
+                        <h3>Reflection</h3>
+                        <p>This was a particularly ambiguous project, with very little documentation. One thing I wish I'd done sooner was ask "Can this work at all?" before "How do I make this work?" It's important going forward that I make sure to test the riskiest assumptions first.</p>
                       </div>
                       <figure class="case-margin">
                         <div class="case-margin__slot" aria-hidden="true"></div>
@@ -173,46 +218,69 @@
               <div class="content content--page content--cases">
                 <ul class="contents-grid contents-grid--half">
                   <li>
-                    <button class="plate" type="button" data-case="forty-tickets" aria-haspopup="dialog">
+                    <button class="plate" type="button" data-case="portals" aria-haspopup="dialog">
                       <span class="plate__shot" style="--c:var(--sage)"></span>
-                      <span class="plate__title">Forty tickets</span>
-                      <span class="plate__meta">Support and triage</span>
+                      <span class="plate__title">Portals</span>
+                      <span class="plate__meta">Test Quality and Infrastructure</span>
                     </button>
-                    <div class="case-body" id="case-forty-tickets" hidden>
+                    <div class="case-body" id="case-portals" hidden>
                       <dl class="case-facts">
-                        <div><dt>Role</dt><dd class="ph">your part in it</dd></div>
-                        <div><dt>Constraints</dt><dd class="ph">time, scope, what you could not change</dd></div>
-                        <div><dt>Shipped</dt><dd class="ph">what actually went out</dd></div>
-                        <div><dt>Moved</dt><dd class="ph">the number that changed</dd></div>
+                        <div><dt>Role</dt><dd>Test Engineer</dd></div>
+                        <div><dt>Team</dt><dd>1</dd></div>
+                        <div><dt>Tools</dt><dd>visionOS, iOS, macOS, Swift, RealityKit, Xcode</dd></div>
+                        <div><dt>Timeframe</dt><dd>Since the API's first public release · 4 public API releases</dd></div>
                       </dl>
                       <div class="case-prose">
-                        <p class="ph">Placeholder &mdash; the situation in two or three sentences: what
-                          existed, who it failed, and why it was worth changing.</p>
-                        <p class="ph">Placeholder &mdash; the decision that mattered, and what it cost.</p>
+                        <h3>Problem</h3>
+                        <p>RealityKit is a framework for building spatial apps and experiences, and <a href="https://developer.apple.com/documentation/realitykit/portalcomponent">PortalComponent</a> lets an app open a window into another 3D world. Before this, there was no testing infrastructure for the Portals API. As the sole owner of Portals quality, I was the gate between bugs and the developers building on this API.</p>
+                        <h3>Solution</h3>
+                        <p>A test system for the Portals API: 95 automated tests in 6 suites across 5 platforms, organized around the path a developer takes (create a world, open a portal, cross it, style it, interact with it). Every test checks what's actually visible on screen against reference images, and purpose-built test scenes make failures repeatable and easy to see.</p>
+                        <h3>My role</h3>
+                        <ul><li>Evaluated the ways developers might use the Portals API, and designed the coverage around the developer's path</li><li>Wrote and own all 6 suites (95 tests)</li><li>Built test scenes so failures are repeatable and visible</li><li>Adopted each API as an early internal user and wrote up what to watch for</li></ul>
+                        <h3>Challenges</h3>
+                        <ol><li><strong>Frontier technology.</strong> There was no established paradigm for testing spatial APIs and immersive experiences, so I built the test system around the developer's journey. I worked alongside visionOS developers to map every way they'd use these APIs, then organized coverage to ensure that all possible paths are covered.</li><li><strong>Balancing feedback.</strong> Feedback came from developers and designers, which often clashed. How an API should look and how it is structured isn't always one-to-one with how developers expect the APIs to function and vice versa. I had to learn to be flexible with incoming changes and drafts.</li><li><strong>Research and documentation.</strong> Given the novel nature of Spatial Computing, there wasn't always documentation on hand for each new internal API, so I learned to judge when to ask the API owners and when to write it up myself.</li></ol>
+                        <h3>Research</h3>
+                        <p>To understand how developers actually adopt the Portals API, I ran unmoderated feedback sessions with key users. They had an open forum to document their experiences and share challenges with the team. I followed up with in-house visionOS developers. I also adopted every Portal API the way a developer would, writing small repro apps and other testing infrastructure so there were no gaps in testing.</p>
+                        <p><strong>User insights</strong></p>
+                        <ul><li><strong>How people used portals:</strong> developers relied on a handful of common patterns, which showed me which paths mattered most.</li><li><strong>Where they got stuck:</strong> the same problems came up again and again, often setup mistakes that failed silently.</li><li><strong>What they filed:</strong> the bugs developers reported showed exactly where the API broke in real use.</li></ul>
+                        <p><strong>Next steps</strong> I used those patterns, problems and bug reports to decide what to test first and what my coverage had to include.</p>
+                        <h3>Define</h3>
+                        <p><strong>Assumptions</strong> Assumptions were based on user feedback sessions, bug reports filed by developers, and follow-ups with in-house visionOS developers.</p>
+                        <ul><li>Small teams don't have their own QA. A game developer on a team of fewer than 10 relies on the framework working, so problems have to be caught before they reach developers, because nobody downstream will catch them.</li></ul>
+                        <p><strong>Goals</strong></p>
+                        <ul><li>Every portal path a developer uses is tested on every platform.</li><li>A red result always means a real regression.</li></ul>
+                        <p><strong>Requirements</strong></p>
+                        <ul><li><strong>Must:</strong> cover all 5 platforms · keep up with each public API release · every test checks what's visible on screen.</li></ul>
+                        <h3>Build &amp; test</h3>
+                        <p>My product was the test system I was developing for Portals and its users were developers who use it to create their own spatial applications.</p>
+                        <ul><li><strong>Milestones:</strong> with each public release, coverage followed the developer's path: <strong>Portal World</strong> → <strong>Opening a Portal</strong> → <strong>Portal Boundary</strong> → <strong>Portal Crossing</strong> → <strong>Portal Material</strong> → <strong>Portal Interactions</strong>.</li><li><strong>Feedback:</strong> I based the bulk of my testing scenarios around internal and external developer feedback, mapping the most used flows directly into my test coverage and building from there</li><li><strong>When the tests broke:</strong> 53 failures in one run had all taken the exact same picture, so the screen was stuck, not slow. SwiftUI was recreating the view and leaving its 3D scene off-screen; making the view stable fixed it, verified on Vision Pro.</li></ul>
+                        <h3>Outcomes</h3>
+                        <ol><li><strong>95 automated portal tests across 6 suites, on every platform the API ships on</strong>, for every visionOS release.</li><li><strong>A new API missing from the built frameworks</strong>, caught by my coverage and fixed before release.</li><li>Without my coverage, regressions would have reached developers and API breakages would have surfaced in public builds. My coverage ultimately gave RealityKit a safety net that let engineers reshape the API through 4 generations</li></ol>
+                        <h3>Reflection</h3>
+                        <p>This was one of my first projects at Apple, and it taught me three things. Ownership: I was the only test engineer on Portals, so coverage, failures, and fixes were solely on me. Ambiguity: there was no handbook for testing spatial APIs, and new APIs often arrived before their documentation, so I learned when to ask and when to write it up myself. Consumer platforms: coming from enterprise cloud at IBM, I saw how different it is when a developer's mistake shows up in front of everyday users.</p>
                       </div>
                       <figure class="case-margin">
                         <div class="case-margin__slot" aria-hidden="true"></div>
-                        <figcaption>process artefact &mdash; pending</figcaption>
+                        <figcaption>Tests follow the developer's path.</figcaption>
                       </figure>
                     </div>
                   </li>
                   <li>
-                    <button class="plate" type="button" data-case="mobile-parity" aria-haspopup="dialog">
+                    <button class="plate" type="button" data-case="roblox-safety" aria-haspopup="dialog">
                       <span class="plate__shot" style="--c:var(--tan)"></span>
-                      <span class="plate__title">Mobile parity</span>
-                      <span class="plate__meta">Responsive rebuild</span>
+                      <span class="plate__title">Roblox safety</span>
+                      <span class="plate__meta">UX research · in progress</span>
                     </button>
-                    <div class="case-body" id="case-mobile-parity" hidden>
+                    <div class="case-body" id="case-roblox-safety" hidden>
                       <dl class="case-facts">
-                        <div><dt>Role</dt><dd class="ph">your part in it</dd></div>
-                        <div><dt>Constraints</dt><dd class="ph">time, scope, what you could not change</dd></div>
-                        <div><dt>Shipped</dt><dd class="ph">what actually went out</dd></div>
-                        <div><dt>Moved</dt><dd class="ph">the number that changed</dd></div>
+                        <div><dt>Role</dt><dd>UX researcher and designer</dd></div>
+                        <div><dt>Type</dt><dd>Self-initiated</dd></div>
+                        <div><dt>Tools</dt><dd>Figma · Notion</dd></div>
+                        <div><dt>Status</dt><dd>In progress</dd></div>
                       </dl>
                       <div class="case-prose">
-                        <p class="ph">Placeholder &mdash; the situation in two or three sentences: what
-                          existed, who it failed, and why it was worth changing.</p>
-                        <p class="ph">Placeholder &mdash; the decision that mattered, and what it cost.</p>
+                        <p><strong>In progress.</strong> What happens when Roblox's facial age estimation puts a child in an adult group, and why the product has no workable way back.</p>
+                        <p>None of the 3 parents I surveyed had a linked account, knew about age groups, or were told about the scan. The full case study, with the user flow and wireframes, is coming soon.</p>
                       </div>
                       <figure class="case-margin">
                         <div class="case-margin__slot" aria-hidden="true"></div>

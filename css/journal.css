@@ -937,6 +937,35 @@ h1.display {
 .case-facts dd { margin: .1rem 0 0; font-size: .88rem; line-height: 1.4; }
 .case-prose { margin-top: 1.2rem; }
 .case-prose p { font-size: .92rem; line-height: 1.6; margin: 0 0 .8rem; }
+/* The real cases run long, so they need the section heads, lists and tables
+   the placeholders never did. Heads take the facts' small-caps label style,
+   so a card reads as one family from the strip down. */
+.case-prose h3 {
+  margin: 1.6rem 0 .55rem;
+  font-size: .68rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--cover-edge);
+}
+.case-prose h3:first-child { margin-top: 0; }
+.case-prose ul, .case-prose ol { margin: 0 0 .8rem; padding-left: 1.2rem; }
+.case-prose li { font-size: .92rem; line-height: 1.55; margin-bottom: .4rem; }
+.case-prose li ul { margin: .4rem 0 0; }
+.case-prose a { color: var(--cover-edge); }
+/* Tables scroll sideways inside their own box, so a wide one never widens
+   the card. */
+.case-table { overflow-x: auto; margin: 0 0 1rem; }
+.case-table table { width: 100%; border-collapse: collapse; font-size: .84rem; line-height: 1.45; }
+.case-table th, .case-table td {
+  text-align: left; vertical-align: top;
+  padding: .45rem .6rem .45rem 0;
+  border-bottom: 1px solid var(--page-2);
+}
+.case-table th {
+  font-size: .62rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.case-disclaimer { margin: -.4rem 0 1rem; font-size: .78rem; color: var(--ink-soft); }
 .case-margin {
   margin: 1.2rem 0 0;
   padding-top: 1rem;
