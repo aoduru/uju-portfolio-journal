@@ -500,6 +500,81 @@ h1.display {
   margin: 1rem 0 0; max-width: 26ch;
   color: #fff; opacity: .84; font-size: .92rem; line-height: 1.5;
 }
+/* The painted front. The art leaves a white box near the top; the name, role
+   and note sit inside it as live text, set in ink because the box is white.
+   Every measure is a share of the cover -- the box's position as % of the
+   face, the type as cqw of its width -- so the text stays in the box at any
+   size, the phone's included. The container sits on .face__flat, which is
+   flat already: containment on the 3D face itself could flatten the book. */
+.leaf--cover .face--recto.face--board {
+  background-image: url("../assets/ui/cover-front.png");
+  background-size: 100% 100%;
+}
+.leaf--cover .face--recto .face__flat { container-type: inline-size; }
+.leaf--cover .content--cover {
+  position: absolute;
+  top: 22.5%; left: 19%;
+  width: 61%; height: auto;
+  padding: 0;
+  color: var(--ink);
+}
+.leaf--cover .content--cover h1.display { font-size: 5.6cqw; line-height: 1.25; }
+.leaf--cover .cover__role {
+  color: var(--cover-edge); opacity: 1;
+  margin-top: 1.6cqw;
+  font-size: 2.5cqw; font-weight: 600;
+}
+.leaf--cover .cover__note {
+  color: var(--ink-soft); opacity: 1;
+  margin-top: 1.4cqw; max-width: none;
+  font-size: 2.6cqw; line-height: 1.45;
+}
+/* ---------- the portrait ----------
+   A photo card taped into the journal: an even white border, a deeper strip
+   at the foot for the caption, and the same teal tape as the case plates.
+   Tilted a little, the way a photo never goes in straight.
+
+   The drawing sits on white, which would melt into the border and leave no
+   photo edge, so the window gets its own tint and the drawing multiplies
+   onto it -- its white becomes the tint. The blend is safe here: .face__flat
+   is flat already, so it cannot flatten the book the way it would on a face. */
+.portrait {
+  position: relative;
+  width: 64%;
+  margin: 2.4rem auto 0;
+  padding: 5% 5% 0;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 1px 1px rgba(99, 67, 67, .08), 0 8px 18px rgba(99, 67, 67, .14);
+  transform: rotate(-1.5deg);
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  top: -11px; left: 50%;
+  width: 96px; height: 25px;
+  background: rgb(156 202 198 / .6);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35);
+  transform: translateX(-50%) rotate(2deg);
+}
+.portrait__photo {
+  aspect-ratio: 1;
+  background: #DCE7D6;   /* a pale wash of the cover's sage */
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06);
+}
+.portrait__img {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.portrait figcaption {
+  padding: .55rem 0 .7rem;
+  text-align: center;
+  font-family: var(--font-loop);
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
 .cover-art {
   position: absolute; right: 1.5rem; bottom: 0;
   height: 54%; max-width: 62%; object-fit: contain; object-position: bottom right;
@@ -1148,6 +1223,10 @@ h1.display {
     padding-right: 1.25rem;
   }
   .content--cover { padding: 2.6rem 1.5rem 3rem; height: auto; }
+  /* The painted front keeps the art's own proportions, so the white box --
+     and the text placed in it -- sit where they do in the book. */
+  .leaf--cover .face--recto.face--board { min-height: 0; aspect-ratio: 1710 / 2310; }
+  .leaf--cover .face--recto.face--board .content--cover { display: block; width: 61%; padding: 0; }
   .content--page  { padding-top: 2rem; padding-bottom: 2rem; }
 
   .display { font-size: 1.75rem; }
