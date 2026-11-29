@@ -74,7 +74,13 @@
           <div class="face face--verso">
             <div class="face__flat">
               <div class="content content--page content--about-l">
-                <h2 class="display">About Me</h2>
+                <!-- Ransom-note heading: each letter its own cut-out scrap. A
+                     stand-in until heading-about-me.png is drawn; the h2 keeps
+                     the real words for screen readers and search. -->
+                <h2 class="ransom" aria-label="About me">
+                  <span class="ransom__word ransom__word--about" aria-hidden="true"><span class="rl">A</span><span class="rl">b</span><span class="rl">O</span><span class="rl">u</span><span class="rl">T</span></span>
+                  <span class="ransom__word ransom__word--me" aria-hidden="true"><span class="rl">M</span><span class="rl">e</span></span>
+                </h2>
                 <figure class="portrait">
                   <div class="portrait__photo">
                     <img class="portrait__img" src="assets/portrait.jpg" width="1000" height="873"
@@ -82,6 +88,11 @@
                   </div>
                   <figcaption>self-portrait</figcaption>
                 </figure>
+                <ul class="scraps scraps--facts">
+                  <li class="scrap"><span class="scrap__label">From</span><span class="scrap__value">Nigeria &rarr; USA, at 12</span></li>
+                  <li class="scrap"><span class="scrap__label">Studied</span><span class="scrap__value">Cognitive Science, Johns Hopkins</span></li>
+                  <li class="scrap"><span class="scrap__label">Now</span><span class="scrap__value">testing Apple Vision Pro</span></li>
+                </ul>
               </div>
             </div>
           </div>
@@ -92,14 +103,22 @@
           <div class="face face--recto">
             <div class="face__flat">
               <div class="content content--page content--about-r">
-                <p class="lede lede--tight hand">A few things&mdash;</p>
-                <ul class="notes">
-                  <li class="ph">Placeholder &mdash; what you actually do, in one line.</li>
-                  <li class="ph">Placeholder &mdash; the thing cognitive science gave you that code did not.</li>
-                  <li class="ph">Placeholder &mdash; what you are looking for next.</li>
-                  <li class="ph">Placeholder &mdash; something that is not work.</li>
-                </ul>
-                <p class="reach__note ph">margin notes and marginalia go here &mdash; pending</p>
+                <div class="about-favs">
+                  <div class="receipt">
+                    <p class="receipt__head">I love</p>
+                    <ul class="receipt__list">
+                      <li>reading</li><li>drawing</li><li>singing</li>
+                      <li>guitar</li><li>video games</li><li>travel</li>
+                    </ul>
+                  </div>
+                  <ul class="scraps scraps--favs">
+                    <li class="scrap"><span class="scrap__label">Currently reading</span><span class="scrap__value"><cite>The Left Hand of Darkness</cite>, Ursula K. Le&nbsp;Guin</span></li>
+                    <li class="scrap"><span class="scrap__label">On repeat</span><span class="scrap__value">&ldquo;Emergency Contact,&rdquo; Pierce the&nbsp;Veil</span></li>
+                    <li class="scrap"><span class="scrap__label">Favorite place</span><span class="scrap__value">Ho Chi Minh City, Vietnam &middot; solo trip</span></li>
+                    <li class="scrap"><span class="scrap__label">Favorite food</span><span class="scrap__value">egusi soup &amp; poke</span></li>
+                  </ul>
+                </div>
+                <p class="ask"><span class="ask__label">Ask me about</span><span class="ask__q">why a test engineer wants to design</span></p>
               </div>
             </div>
           </div>
