@@ -101,6 +101,43 @@
     }
   });
 
+  /* ---------- page-turn sound ----------
+     Off by default and only ever started by the visitor's own click, so it
+     never surprises anyone and autoplay policy never applies. The choice is
+     remembered on this device. One recording, played at a slightly different
+     rate each turn, so repeated turns sound like paper rather than a loop.
+     Plays only on a real move of the book: the first book:change is the
+     boot layout, and a phone has no turns at all. */
+  var soundBtn = document.getElementById('sound');
+  var clip = null, soundOn = false, lastIndex = null;
+  try { soundOn = localStorage.getItem('journal-sound') === 'on'; } catch (err) {}
+
+  function setSound(on) {
+    soundOn = on;
+    if (on && !clip) {
+      clip = new Audio('assets/sound/page-turn.m4a');
+      clip.preload = 'auto';
+      clip.preservesPitch = false;
+    }
+    if (soundBtn) {
+      soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      soundBtn.textContent = on ? 'Sound on' : 'Sound off';
+    }
+    try { localStorage.setItem('journal-sound', on ? 'on' : 'off'); } catch (err) {}
+  }
+  if (soundBtn) soundBtn.addEventListener('click', function () { setSound(!soundOn); });
+  setSound(soundOn);
+
+  book.addEventListener('book:change', function (e) {
+    var moved = lastIndex !== null && e.detail.index !== lastIndex;
+    lastIndex = e.detail.index;
+    if (!moved || !soundOn || !clip || flat.active) return;
+    clip.playbackRate = 0.92 + Math.random() * 0.16;
+    clip.currentTime = 0;
+    var p = clip.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+
   /* ---------- deep link on load ----------
      A card's address is "<page>/<slug>", so the hash is split: the book jumps
      to the spread without animating, then the card opens on top of it. That is

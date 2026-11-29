@@ -129,6 +129,18 @@ body {
   margin: 0 0 0 auto; font-size: .85rem; font-weight: 500;
   color: var(--ink); opacity: .72; font-variant-numeric: tabular-nums;
 }
+/* Says its state in words, so nobody has to decode a speaker icon. */
+.bar__sound {
+  align-self: center;
+  font: 500 .78rem/1 var(--font-body);
+  color: var(--ink);
+  background: var(--page); border: 1px solid rgba(46, 38, 33, .18);
+  border-radius: 999px; padding: .38rem .7rem;
+  cursor: pointer;
+}
+.bar__sound[aria-pressed="true"] { background: var(--teal); border-color: transparent; }
+.bar__sound:hover { border-color: rgba(46, 38, 33, .4); }
+.bar__sound:focus-visible { outline: 2px solid var(--cover-edge); outline-offset: 2px; }
 
 /* ============================================================
    3D stage
@@ -513,9 +525,13 @@ h1.display {
 .leaf--cover .face--recto .face__flat { container-type: inline-size; }
 .leaf--cover .content--cover {
   position: absolute;
-  top: 22.5%; left: 19%;
-  width: 61%; height: auto;
+  /* Centred on the painted box: its body runs ~18-83% across and ~17-41%
+     down the art, so the block is centred on 50.5% / 29%. */
+  top: 29%; left: 18%;
+  width: 65%; height: auto;
+  transform: translateY(-50%);
   padding: 0;
+  text-align: center;
   color: var(--ink);
 }
 .leaf--cover .content--cover h1.display { font-size: 5.6cqw; line-height: 1.25; }
@@ -1154,6 +1170,8 @@ h1.display {
   /* Book furniture, plus the two position readouts -- all of them answers to
      questions a scrolling page never raises. */
   .block, .shadow, .sheen, .hint, #where, .pager-count { display: none; }
+  /* No pages turn on a phone, so there is nothing for the sound to play on. */
+  .bar__sound { display: none; }
 
   /* ---------- the covers ---------- */
   /* Front and back keep the cover colour and become the opening and closing
@@ -1226,7 +1244,7 @@ h1.display {
   /* The painted front keeps the art's own proportions, so the white box --
      and the text placed in it -- sit where they do in the book. */
   .leaf--cover .face--recto.face--board { min-height: 0; aspect-ratio: 1710 / 2310; }
-  .leaf--cover .face--recto.face--board .content--cover { display: block; width: 61%; padding: 0; }
+  .leaf--cover .face--recto.face--board .content--cover { display: block; width: 65%; padding: 0; }
   .content--page  { padding-top: 2rem; padding-bottom: 2rem; }
 
   .display { font-size: 1.75rem; }
