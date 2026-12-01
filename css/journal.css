@@ -1533,11 +1533,37 @@ h1.display {
   flex-direction: column;
   height: 100%;
 }
+/* Everything sits on a cream label taped to the board. Straight on the red,
+   the soft grey greeting and resume line all but vanished; on paper they read
+   like every inner page. The label echoes the drawn one on the front cover
+   and carries the same teal tape as the plates. Transform and shadow only --
+   this is inside .face__flat, so nothing here touches the 3D. */
+.contact-label {
+  position: relative;
+  /* auto top and bottom: centred on the board, like the front's label. */
+  margin: auto 0;
+  padding: clamp(1.3rem, 3.4vw, 2.1rem) clamp(1.2rem, 3.2vw, 2rem);
+  background: var(--page);
+  color: var(--ink);
+  border-radius: 3px;
+  box-shadow: 0 2px 10px rgba(46, 38, 33, .25);
+  transform: rotate(-1deg);
+}
+.contact-label::before {
+  content: "";
+  position: absolute;
+  top: -12px; left: 50%;
+  width: 96px; height: 25px;
+  background: rgb(156 202 198 / .65);
+  transform: translateX(-50%) rotate(2deg);
+  pointer-events: none;
+}
+.contact-label .display { color: var(--ink); }
 .content--contact .hand {
   font-family: var(--font-loop);
   font-size: clamp(1.4rem, 3.2vw, 2rem);
   line-height: 1.3;
-  color: var(--ink-soft);
+  color: var(--cover-edge);
 }
 .reach {
   list-style: none;
@@ -1550,7 +1576,8 @@ h1.display {
 .reach__link {
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: clamp(1.1rem, 2.6vw, 1.65rem);
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  overflow-wrap: anywhere;
   color: var(--ink);
   text-decoration: none;
   /* The highlighter swipe is a BACKGROUND, not a pseudo-element behind the
@@ -1579,13 +1606,14 @@ h1.display {
 /* An unfinished address should look unfinished. .ph already carries the soft
    italic; this just keeps the link sized with its siblings. */
 .reach__link.ph { font-weight: 400; }
+/* The footnote of the label, under a dashed rule, rather than adrift at the
+   foot of the board. */
 .reach__note {
-  /* auto, not a fixed gap: this is what drops it to the foot of the sheet. */
-  margin: auto 0 0;
-  padding-top: clamp(1.1rem, 3vh, 1.9rem);
+  margin: clamp(1rem, 2.6vh, 1.5rem) 0 0;
+  padding-top: .8rem;
+  border-top: 1px dashed #D9CBB8;
   color: var(--ink-soft);
-  font-size: .95rem;
-  max-width: 34ch;
+  font-size: .92rem;
 }
 @media (prefers-reduced-motion: reduce) {
   .reach__link { transition: none; }
