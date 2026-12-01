@@ -1175,6 +1175,22 @@ h1.display {
   color: var(--ink-soft);
 }
 .case-disclaimer { margin: -.4rem 0 1rem; font-size: .78rem; color: var(--ink-soft); }
+/* Flows and wireframes run the full width of the card. Each links to the
+   full-size file, since a flowchart's labels are small at card width. */
+.case-figure { margin: .4rem 0 1.4rem; }
+.case-figure a { display: block; }
+.case-figure img {
+  display: block; width: 100%; height: auto;
+  border-radius: 6px;
+  background: #fff;
+}
+.case-figure--screen img { border: 1px solid var(--page-2); }
+.case-figure figcaption {
+  margin-top: .45rem;
+  font-family: var(--font-loop);
+  font-size: .98rem; line-height: 1.35;
+  color: var(--ink-soft);
+}
 .case-margin {
   margin: 1.2rem 0 0;
   padding-top: 1rem;

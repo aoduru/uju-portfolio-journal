@@ -296,17 +296,63 @@
                       <dl class="case-facts">
                         <div><dt>Role</dt><dd>UX researcher and designer</dd></div>
                         <div><dt>Type</dt><dd>Self-initiated</dd></div>
-                        <div><dt>Tools</dt><dd>Figma · Notion</dd></div>
-                        <div><dt>Status</dt><dd>In progress</dd></div>
+                        <div><dt>Tools</dt><dd>Figma · FigJam · Notion</dd></div>
+                        <div><dt>Timeframe</dt><dd>Oct 2026 → now · in progress</dd></div>
                       </dl>
                       <div class="case-prose">
-                        <p><strong>In progress.</strong> What happens when Roblox's facial age estimation puts a child in an adult group, and why the product has no workable way back.</p>
-                        <p>None of the 3 parents I surveyed had a linked account, knew about age groups, or were told about the scan. The full case study, with the user flow and wireframes, is coming soon.</p>
+                        <h3>Problem</h3>
+                        <p>Roblox Age Estimation does not always work as intended. The goal of this feature is to enable safer communication by putting users in precise age groups. In this case there are two possible failure paths: when a user is 13+ and incorrectly placed in an under-13 age group, and when the user is under 13 and is placed in the 13+ age group.</p>
+                        <p>The two paths are not treated the same. If you're 13+ and estimated under 13, Roblox waits 48 hours before updating your age group. If you're under 13 and estimated as an adult, nothing slows it down.</p>
+                        <p>I started this after a 12-year-old in my family was placed in an adult age group by the face scan. He retook the scan, which Roblox allows once per account, and was placed in the 18–20 group. With no scans left, he had no way to fix it himself.</p>
+                        <h3>Research</h3>
+                        <p><strong>Research questions</strong></p>
+                        <ol><li>I need to learn how parents link to their children's Roblox accounts</li><li>I need to learn what kids do when they get put in the wrong age group</li><li>I need to learn if kids would even change their age</li></ol>
+                        <p><strong>Methods:</strong> a survey of 3 parents, a walkthrough of every correction path on the misclassified account, and Roblox's own help pages.</p>
+                        <figure class="case-figure">
+                          <a href="assets/roblox/flow-current.png" target="_blank" rel="noopener"><img src="assets/roblox/flow-current.png" width="1800" height="1371" loading="lazy" alt="Flowchart of Roblox's current correction paths for a child under 13 placed in the adult group. Every path ends in a dead end or loops back to the adult group."></a>
+                          <figcaption>The current flow: every way out is a dead end, or loops back to the adult group.</figcaption>
+                        </figure>
+                        <p><strong>Survey</strong></p>
+                        <div class="case-table"><table><thead><tr><th>Question</th><th>Result</th></tr></thead><tbody><tr><td>Use any tool to track their child online</td><td>0 of 3</td></tr><tr><td>Have a Roblox account linked to their child's</td><td>0 of 3</td></tr><tr><td>Knew Roblox has age groups</td><td>0 of 3</td></tr><tr><td>Were told when their child did an age check</td><td>0 of 3</td></tr><tr><td>Would know what to do if the group were wrong</td><td>1 of 3</td></tr></tbody></table></div>
+                        <p><strong>Key insights</strong></p>
+                        <ol><li><strong>Parents do not know what their children are doing on the internet.</strong> None keep track of their kids' internet activity, and none have an account linked to their kids' Roblox accounts.</li><li><strong>None know what age group their kids are in.</strong> They explicitly said no when asked, and didn't even know age groups were a thing.</li><li><strong>Most aren't sure what they would do if their kids were placed in the wrong group.</strong> They have no clue what Roblox is or how it works.</li></ol>
+                        <p><strong>Assumptions check</strong></p>
+                        <div class="case-table"><table><thead><tr><th>Assumption</th><th>Result</th></tr></thead><tbody><tr><td>Most parents do not know what age group their kids are in, or that Roblox even has age groups</td><td>Confirmed</td></tr><tr><td>A child under 13 who is misclassified as an adult cannot correct it without a parent</td><td>Inconclusive. They should be able to change it by using the age scan, but the issue was that Age Scan repeatedly put these kids in that same group. Very bad, as there are only 2 face scans per account: initial and amended</td></tr><tr><td>The main blockers to correcting incorrect age checks are the requirement of ID and the lack of parental safeguards that properly alert guardians of their kids' activity on Roblox</td><td>Confirmed</td></tr><tr><td>Kids don't notice they've been placed in the wrong group</td><td>Partly disproved. The 12-year-old was able to navigate to where his age group is very easily</td></tr></tbody></table></div>
+                        <h3>Define</h3>
+                        <p><strong>Reframed problem:</strong> How might we enable safer communication and interactions in Roblox?</p>
+                        <p><strong>How might we…</strong></p>
+                        <ul><li>How might we enable kids to get out of incorrect age group classification</li><li>How might we prevent a child from getting access to adult text chat and voice chat</li><li>How might we alert a parent if their kid is incorrectly classified on Roblox</li><li>How might we better alert a kid if they are placed in an age group in Roblox</li></ul>
+                        <div class="case-table"><table><thead><tr><th>Solving now</th><th>Later / out of scope</th></tr></thead><tbody><tr><td>Child stuck in adult group + voice chat permissions and how to correct it</td><td>Content moderation, chat filtering, biometric privacy/accuracy</td></tr></tbody></table></div>
+                        <p><strong>Guardrail:</strong> This new flow should not allow adults who want to abuse the system to remain in the kids' age groups.</p>
+                        <h3>Direction</h3>
+                        <p>Directions I considered: school ID (default age group) if there's a huge disparity, parental verification, removing it altogether, or some combination.</p>
+                        <p><strong>The rule I landed on: leaving is safe without proof.</strong> When the face scan and the age a kid signed up with don't match, the account goes into safe mode. Proof is only needed to <em>gain</em> access, never to get back to safety.</p>
+                        <p><strong>Ways to verify, tried in order</strong></p>
+                        <div class="case-table"><table><thead><tr><th>Step</th><th>Who it works for</th></tr></thead><tbody><tr><td>Age signal from the device or app store</td><td>Kids whose parents set up the device</td></tr><tr><td>A linked parent vouches</td><td>Kids with a linked parent</td></tr><tr><td>The parent verifies with their own ID</td><td>When vouching isn't enough</td></tr><tr><td>School ID</td><td>Kids without an engaged parent</td></tr><tr><td>Human review</td><td>Anything the steps above can't settle</td></tr><tr><td>Stay restricted</td><td>The safe default if nothing verifies</td></tr></tbody></table></div>
+                        <h3>Flow &amp; wireframes</h3>
+                        <figure class="case-figure">
+                          <a href="assets/roblox/flow-proposed.png" target="_blank" rel="noopener"><img src="assets/roblox/flow-proposed.png" width="1800" height="1077" loading="lazy" alt="Flowchart of the proposed flow: a mismatch puts the account in safe mode, then a parent lane and a child lane both lead to an age check that ends in either an updated age or a safe restricted state."></a>
+                          <figcaption>The proposed flow: two lanes, one check, and every path ends somewhere safe.</figcaption>
+                        </figure>
+                        <figure class="case-figure case-figure--screen">
+                          <a href="assets/roblox/wf-1-safe-mode.png" target="_blank" rel="noopener"><img src="assets/roblox/wf-1-safe-mode.png" width="1194" height="834" loading="lazy" alt="iPad wireframe: Account Info screen titled 'Your account is in safe mode for now', with Verify my age and Ask for help buttons."></a>
+                          <figcaption>1 · Safe mode: the child learns why chat is off, and that games still work.</figcaption>
+                        </figure>
+                        <figure class="case-figure case-figure--screen">
+                          <a href="assets/roblox/wf-2-parent-email.png" target="_blank" rel="noopener"><img src="assets/roblox/wf-2-parent-email.png" width="1194" height="834" loading="lazy" alt="Wireframe of a Roblox email to a parent: 'Your child's account features have been restricted', with Verify their age and This isn't my child buttons."></a>
+                          <figcaption>2 · Parent email: parents rarely open Roblox, so the notice goes where they already are.</figcaption>
+                        </figure>
+                        <figure class="case-figure case-figure--screen">
+                          <a href="assets/roblox/wf-3-verify.png" target="_blank" rel="noopener"><img src="assets/roblox/wf-3-verify.png" width="1194" height="834" loading="lazy" alt="iPad wireframe: Parental Controls screen titled 'Confirm robloxuser234's age', with Continue and Other ways to verify buttons."></a>
+                          <figcaption>3 · Verify: the parent confirms the birthday, with ID only if they aren't verified yet.</figcaption>
+                        </figure>
+                        <figure class="case-figure case-figure--screen">
+                          <a href="assets/roblox/wf-4-still-restricted.png" target="_blank" rel="noopener"><img src="assets/roblox/wf-4-still-restricted.png" width="1194" height="834" loading="lazy" alt="iPad wireframe: Parental Controls screen titled 'We couldn't verify robloxuser234's age', with Try again and Request review buttons."></a>
+                          <figcaption>4 · Still restricted: safe, not a dead end. Try again or ask for a review.</figcaption>
+                        </figure>
+                        <h3>Next steps</h3>
+                        <ul><li>Usability test, current flow vs. my prototype: "You're 12 and Roblox thinks you're 22. How would you navigate to the correct group?"</li><li>Time a misclassified child stays in the adult group: under 48 hours, the same grace period Roblox gives the other direction.</li><li>A linked parent is always told when their child is placed in an adult group.</li><li>Watch kids find their age group and try to fix it, rather than asking them.</li></ul>
                       </div>
-                      <figure class="case-margin">
-                        <div class="case-margin__slot" aria-hidden="true"></div>
-                        <figcaption>process artefact &mdash; pending</figcaption>
-                      </figure>
                     </div>
                   </li>
                 </ul>
