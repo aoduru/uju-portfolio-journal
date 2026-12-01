@@ -20,13 +20,13 @@
     "orientation": "portrait"
   },
   {
-    "slug": "untitled-artwork-11",
+    "slug": "knight-and-boy",
     "title": "",
-    "display": "assets/art/display/untitled-artwork-11.jpg",
-    "thumb": "assets/art/thumb/untitled-artwork-11.jpg",
+    "display": "assets/art/display/knight-and-boy.jpg",
+    "thumb": "assets/art/thumb/knight-and-boy.jpg",
     "width": 2000,
-    "height": 1545,
-    "aspect": 1.294,
+    "height": 1404,
+    "aspect": 1.425,
     "orientation": "landscape"
   },
   {
@@ -34,26 +34,6 @@
     "title": "",
     "display": "assets/art/display/untitled-artwork-12.jpg",
     "thumb": "assets/art/thumb/untitled-artwork-12.jpg",
-    "width": 1390,
-    "height": 2000,
-    "aspect": 0.695,
-    "orientation": "portrait"
-  },
-  {
-    "slug": "untitled-artwork-13",
-    "title": "",
-    "display": "assets/art/display/untitled-artwork-13.jpg",
-    "thumb": "assets/art/thumb/untitled-artwork-13.jpg",
-    "width": 1390,
-    "height": 2000,
-    "aspect": 0.695,
-    "orientation": "portrait"
-  },
-  {
-    "slug": "untitled-artwork-14",
-    "title": "",
-    "display": "assets/art/display/untitled-artwork-14.jpg",
-    "thumb": "assets/art/thumb/untitled-artwork-14.jpg",
     "width": 1390,
     "height": 2000,
     "aspect": 0.695,
@@ -78,16 +58,6 @@
     "height": 1333,
     "aspect": 1.5,
     "orientation": "landscape"
-  },
-  {
-    "slug": "untitled-artwork-17",
-    "title": "",
-    "display": "assets/art/display/untitled-artwork-17.jpg",
-    "thumb": "assets/art/thumb/untitled-artwork-17.jpg",
-    "width": 1414,
-    "height": 2000,
-    "aspect": 0.707,
-    "orientation": "portrait"
   },
   {
     "slug": "untitled-artwork-18",
@@ -120,30 +90,10 @@
     "orientation": "portrait"
   },
   {
-    "slug": "untitled-artwork-5",
-    "title": "",
-    "display": "assets/art/display/untitled-artwork-5.jpg",
-    "thumb": "assets/art/thumb/untitled-artwork-5.jpg",
-    "width": 1390,
-    "height": 2000,
-    "aspect": 0.695,
-    "orientation": "portrait"
-  },
-  {
     "slug": "untitled-artwork-6",
     "title": "",
     "display": "assets/art/display/untitled-artwork-6.jpg",
     "thumb": "assets/art/thumb/untitled-artwork-6.jpg",
-    "width": 1390,
-    "height": 2000,
-    "aspect": 0.695,
-    "orientation": "portrait"
-  },
-  {
-    "slug": "untitled-artwork-7",
-    "title": "",
-    "display": "assets/art/display/untitled-artwork-7.jpg",
-    "thumb": "assets/art/thumb/untitled-artwork-7.jpg",
     "width": 1390,
     "height": 2000,
     "aspect": 0.695,
@@ -158,6 +108,16 @@
     "height": 917,
     "aspect": 2.181,
     "orientation": "landscape"
+  },
+  {
+    "slug": "character-trio",
+    "title": "",
+    "display": "assets/art/display/character-trio.jpg",
+    "thumb": "assets/art/thumb/character-trio.jpg",
+    "width": 1294,
+    "height": 2000,
+    "aspect": 0.647,
+    "orientation": "portrait"
   },
   {
     "slug": "untitled-artwork-9",
@@ -178,5 +138,15 @@
     "height": 1294,
     "aspect": 1.546,
     "orientation": "landscape"
+  },
+  {
+    "slug": "princess-protection-program",
+    "title": "",
+    "display": "assets/art/display/princess-protection-program.jpg",
+    "thumb": "assets/art/thumb/princess-protection-program.jpg",
+    "width": 1545,
+    "height": 2000,
+    "aspect": 0.772,
+    "orientation": "portrait"
   }
 ]
