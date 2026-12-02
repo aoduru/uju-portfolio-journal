@@ -135,7 +135,7 @@
                   <li>
                     <button class="plate" type="button" data-case="repro-device" aria-haspopup="dialog">
                       <span class="plate__shot" style="--c:var(--mauve)"></span>
-                      <span class="plate__title">The repro device</span>
+                      <span class="plate__title">Automated Bug Reproduction</span>
                       <span class="plate__meta">Developer tooling</span>
                     </button>
                     <div class="case-body" id="case-repro-device" hidden>
@@ -159,7 +159,7 @@
                         <p><strong>Method:</strong> I ran the command-line tools against live remote devices, timed each manual step, and read the CI lab's device-setup scripts. Before building the scheduled job, I compared when past test runs started and finished with when triage actually begins. I also ran a devil's-advocate AI review of my own design before building the riskiest parts, and incorporated feedback and advice from my teammates.</p>
                         <div class="case-table"><table><thead><tr><th>Insight</th><th>→ Action</th></tr></thead><tbody><tr><td><strong>A cycle starts when testing actually begins</strong>, not always on the listed date</td><td>The job anchors on when testing started and counts forward to the next business day, skipping weekends and holidays</td></tr><tr><td><strong>Engineers want the device, not the logs</strong>, in the place they already look</td><td>The report leads with how to attach to the device, and the job posts it on the build's existing tracking page</td></tr></tbody></table></div>
                         <h3>Key decision</h3>
-                        <p><strong>Where should a repro device come from, so that it is ready when triage starts?</strong></p>
+                        <p><strong>Where should a reproduction (repro) device come from, so that it is ready when triage starts?</strong></p>
                         <div class="case-table"><table><thead><tr><th>Option</th><th>Trade-off</th></tr></thead><tbody><tr><td>A. Keep the device the CI test ran on</td><td>The exact failing state, but it sits idle for days until triage starts. With limited devices, this is not ideal.</td></tr><tr><td>B. Re-run the tests on the first triage morning</td><td>Fresh on the right day, but a full test run when one device is needed, on timing triage doesn't control</td></tr><tr><td><strong>C. Set up a fresh device with the same build on the first triage morning (chosen)</strong></td><td>A device built for triage, not a leftover, using the same tool as the by-hand path</td></tr></tbody></table></div>
                         <p><strong>Why C:</strong> the goal was a device that's ready <em>when people start testing a new build</em>, not one held from when the tests ended. C lines up with the triage day, adds no extra test runs, and reuses the skill I created that the team already runs by hand. It trades the failing device's exact state for a fresh device on the same build, which is what triage needs most days. One hard rule came with it: if a device isn't ready by the start of the working day, the job reports why and stops instead of finishing late.</p>
                         <h3>Build &amp; test</h3>
@@ -286,7 +286,7 @@
                   <li>
                     <button class="plate" type="button" data-case="roblox-safety" aria-haspopup="dialog">
                       <span class="plate__shot" style="--c:var(--tan)"></span>
-                      <span class="plate__title">Roblox safety</span>
+                      <span class="plate__title">Roblox Safety</span>
                       <span class="plate__meta">UX research · in progress</span>
                     </button>
                     <div class="case-body" id="case-roblox-safety" hidden>
