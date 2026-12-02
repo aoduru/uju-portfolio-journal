@@ -709,6 +709,43 @@ h1.display {
 }
 .ask__q { font-family: var(--font-loop); font-size: 2rem; line-height: 1.1; color: var(--ink); }
 
+/* ---------- star stickers ----------
+   Uju's drawn foam stars, used the way the design notes say stars work:
+   annotation only, four on the whole site, each pointing at one thing --
+   the current role, a chosen option, the back cover's label, and the
+   question she wants asked. Three drawings, each rotated its own way, so no
+   two read as stamped. drop-shadow, not box-shadow, so the shadow follows
+   the star's points. */
+.ask { position: relative; }
+.ask::after,
+.tl-item:first-child::after,
+.contact-label::after {
+  content: "";
+  position: absolute;
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(46, 38, 33, .25));
+  pointer-events: none;
+}
+.ask::after {
+  top: -1.1rem; right: -.9rem;
+  width: 2.9rem; height: 2.9rem;
+  background-image: url("../assets/ui/star-1.png");
+  transform: rotate(14deg);
+}
+/* On the tape spine, beside the current role. */
+.tl-item:first-child::after {
+  top: -.55rem; left: -.15rem;
+  width: 1.7rem; height: 1.7rem;
+  background-image: url("../assets/ui/star-3.png");
+  transform: rotate(-12deg);
+}
+.contact-label::after {
+  top: -1.2rem; right: -1rem;
+  width: 2.8rem; height: 2.8rem;
+  background-image: url("../assets/ui/star-2.png");
+  transform: rotate(18deg);
+}
+
 .cover-art {
   position: absolute; right: 1.5rem; bottom: 0;
   height: 54%; max-width: 62%; object-fit: contain; object-position: bottom right;
@@ -1353,11 +1390,11 @@ h1.display {
   transform: rotate(-1deg);
 }
 .options .is-chosen::after {
-  content: "chosen ★";
+  content: "chosen";
   position: absolute;
   top: -.85rem; right: .5rem;
-  padding: 0 .25rem;
-  background: var(--page);
+  padding: 0 .3rem 0 1.45rem;
+  background: var(--page) url("../assets/ui/star-2.png") .2rem 50% / 1.05rem no-repeat;
   font-family: var(--font-loop);
   font-size: 1.05rem;
   color: var(--cover-edge);
