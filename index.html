@@ -146,6 +146,9 @@
                         <div><dt>Timeframe</dt><dd>May → Nov 2026 · a design plus 8 iterations, then a scheduled job</dd></div>
                       </dl>
                       <div class="case-prose">
+                        <h3>At a glance</h3>
+                        <ul class="glance"><li><b>~35 min</b><span>report to ready device · was ~4–8 h (est.)</span></li><li><b>~5 min</b><span>hands-on · was ~3 h (est.)</span></li><li><b>3</b><span>touchpoints · was ~10 steps</span></li><li><b>4</b><span>platforms ready on day one</span></li></ul>
+                        <p class="glance__line">An AI-assisted tool, plus a scheduled job, that turns a regression report into a verified device ready to debug, before triage starts.</p>
                         <h3>Problem</h3>
                         <p>When an automated test run flags a regression in a pre-release RealityKit build, someone has to reproduce it on a matching device running that exact build: a test owner, an integrator working out which change broke things, or the engineer assigned the bug. Setting up devices by hand took too long, so triaging bugs on these devices started late.</p>
                         <h3>Solution</h3>
@@ -184,6 +187,9 @@
                         <div><dt>Timeframe</dt><dd>Jul → Nov 2026 · 3 phases, then rendering checks and an automation trigger</dd></div>
                       </dl>
                       <div class="case-prose">
+                        <h3>At a glance</h3>
+                        <ul class="glance"><li><b>800+</b><span>UI tests per run</span></li><li><b>&lt; 2 h</b><span>per full run</span></li><li><b>1</b><span>command · was 5 manual steps</span></li><li><b>~50</b><span>tests with rendering checks</span></li></ul>
+                        <p class="glance__line">A self-serve CI pipeline that tests the app against any pre-release RealityKit with one command.</p>
                         <h3>Problem</h3>
                         <p>Reality Composer Pro 3 is the app creators use to author spatial content, and it runs on RealityKit. Nothing automatically checked the app against new RealityKit builds, so breakages reached it late. This led to increased triage time for bisecting and resolving bugs because bugs were found after they reached the build, not as the changes landed. As a result, bugs from RealityKit could reach developers using Reality Composer Pro.</p>
                         <p>Verifying bugs required hand-installing a pre-release framework on your own Mac, per build, per person, which was increasingly eating up time with more and more tests being added for the app.</p>
@@ -242,10 +248,15 @@
                         <div><dt>Timeframe</dt><dd>Since the API's first public release · 4 public API releases</dd></div>
                       </dl>
                       <div class="case-prose">
+                        <h3>At a glance</h3>
+                        <ul class="glance"><li><b>95</b><span>automated tests</span></li><li><b>6</b><span>suites</span></li><li><b>5</b><span>platforms</span></li><li><b>4</b><span>public API releases</span></li></ul>
+                        <p class="glance__line">A test system for the Portals API, organized around the path a developer takes.</p>
                         <h3>Problem</h3>
                         <p>RealityKit is a framework for building spatial apps and experiences, and <a href="https://developer.apple.com/documentation/realitykit/portalcomponent">PortalComponent</a> lets an app open a window into another 3D world. Before this, there was no testing infrastructure for the Portals API. As the sole owner of Portals quality, I was the gate between bugs and the developers building on this API.</p>
                         <h3>Solution</h3>
                         <p>A test system for the Portals API: 95 automated tests in 6 suites across 5 platforms, organized around the path a developer takes (create a world, open a portal, cross it, style it, interact with it). Every test checks what's actually visible on screen against reference images, and purpose-built test scenes make failures repeatable and easy to see.</p>
+                        <p class="path__label">The developer's path, as tested</p>
+                        <ol class="path"><li>World</li><li>Opening</li><li>Boundary</li><li>Crossing</li><li>Material</li><li>Interactions</li></ol>
                         <h3>My role</h3>
                         <ul><li>Evaluated the ways developers might use the Portals API, and designed the coverage around the developer's path</li><li>Wrote and own all 6 suites (95 tests)</li><li>Built test scenes so failures are repeatable and visible</li><li>Adopted each API as an early internal user and wrote up what to watch for</li></ul>
                         <h3>Challenges</h3>

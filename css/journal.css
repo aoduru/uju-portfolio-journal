@@ -1175,6 +1175,91 @@ h1.display {
   color: var(--ink-soft);
 }
 .case-disclaimer { margin: -.4rem 0 1rem; font-size: .78rem; color: var(--ink-soft); }
+/* At a glance: the headline numbers as notes taped into the card, so a
+   reader has the result before the first paragraph. Every number is one the
+   card already states further down -- this repeats, it never adds a claim. */
+.glance {
+  list-style: none;
+  margin: .9rem 0 .4rem; padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+}
+.case-prose .glance li {
+  position: relative;
+  margin: 0;
+  padding: .85rem .5rem .6rem;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(46, 38, 33, .16);
+  text-align: center;
+  transform: rotate(-1.5deg);
+}
+.case-prose .glance li:nth-child(2) { transform: rotate(1.2deg); }
+.case-prose .glance li:nth-child(3) { transform: rotate(-.6deg); }
+.case-prose .glance li:nth-child(4) { transform: rotate(1.8deg); }
+.glance li::before {
+  content: "";
+  position: absolute;
+  top: -7px; left: 50%;
+  width: 40px; height: 13px;
+  background: rgb(156 202 198 / .7);
+  transform: translateX(-50%) rotate(-3deg);
+}
+.glance b {
+  display: block;
+  font-family: var(--font-loop);
+  font-size: 2rem; line-height: 1;
+  font-weight: 700;
+  color: var(--cover-edge);
+}
+.glance span {
+  display: block;
+  margin-top: .3rem;
+  font-size: .72rem; line-height: 1.3;
+  color: var(--ink-soft);
+}
+.case-prose .glance__line { margin-top: 1rem; }
+
+/* Portals: the developer's path as a strip of stops, so the order the
+   coverage followed reads at a glance instead of from a sentence. */
+.case-prose .path__label {
+  margin: .2rem 0 .5rem;
+  font-family: var(--font-loop);
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+.path {
+  list-style: none;
+  margin: 0 0 1.1rem; padding: 0;
+  display: flex; flex-wrap: wrap;
+  align-items: center;
+  row-gap: .5rem;
+}
+.case-prose .path li {
+  position: relative;
+  margin: 0;
+  padding: .3rem .7rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  font-size: .8rem; font-weight: 500;
+}
+/* The arrow hangs in the gap after each pill, outside its border. */
+.case-prose .path li:not(:last-child) { margin-right: 1.6rem; }
+.path li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -1.35rem; top: 50%;
+  transform: translateY(-55%);
+  font-family: var(--font-loop);
+  font-size: 1.2rem;
+  color: var(--cover-edge);
+}
+
+@media (max-width: 700px) {
+  .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* Flows and wireframes run the full width of the card. Each links to the
    full-size file, since a flowchart's labels are small at card width. */
 .case-figure { margin: .4rem 0 1.4rem; }
