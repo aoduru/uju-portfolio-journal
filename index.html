@@ -195,7 +195,7 @@
                         <p class="glance__line">A self-serve CI pipeline that tests the app against any pre-release RealityKit with one command.</p>
                         <h3>Problem</h3>
                         <p>Creators use Reality Composer Pro 3 to author spatial content. It runs on RealityKit. Nothing automatically tested the app against new RealityKit builds, so the team found RealityKit changes that broke the app late. This led to increased triage time for bisecting and resolving bugs because bugs were found after they reached the build, instead of as the changes landed. As a result, bugs from RealityKit could reach developers using Reality Composer Pro.</p>
-                        <p>Verifying bugs required installing a pre-release framework on your own Mac, per build, per person, which was increasingly eating up time with more and more tests being added for the app.</p>
+                        <p>Verifying bugs required installing a pre-release framework on your own Mac, per build, per person. This was increasingly eating up time with more and more tests being added for the app.</p>
                         <h3>Solution</h3>
                         <p>A self-serve CI pipeline that tests the app against any pre-release RealityKit with one command. It installs the chosen build on CI Macs, verifies the app actually loaded it, builds the app, and runs 800+ UI tests in parallel, with a linked run as sign-off evidence. Opt-in rendering checks compare what about 50 tests draw against reference images.</p>
                         <h3>My role</h3>
