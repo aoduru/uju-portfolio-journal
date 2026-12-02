@@ -125,6 +125,13 @@
 
     this.closeB.focus();
     if (opts.push !== false) this._push();
+    /* Announced so main.js can play the peel sound. It says whether the card
+       flew, because a deep link opens without the flight and should be silent. */
+    try {
+      this.card.dispatchEvent(new CustomEvent('card:open', {
+        detail: { key: this.key, animate: opts.animate !== false }
+      }));
+    } catch (err) {}
   };
 
   /* ---------- close ----------

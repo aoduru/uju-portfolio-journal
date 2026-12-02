@@ -109,7 +109,7 @@
      Plays only on a real move of the book: the first book:change is the
      boot layout, and a phone has no turns at all. */
   var soundBtn = document.getElementById('sound');
-  var clip = null, soundOn = false, lastIndex = null;
+  var clip = null, peel = null, soundOn = false, lastIndex = null;
   try { soundOn = localStorage.getItem('journal-sound') === 'on'; } catch (err) {}
 
   function setSound(on) {
@@ -118,6 +118,13 @@
       clip = new Audio('assets/sound/page-turn.m4a');
       clip.preload = 'auto';
       clip.preservesPitch = false;
+    }
+    /* The sticker peel from the old portfolio, cut to the 1.6s the old site
+       played (from 0.3s in, fading out), for every card that lifts off a page. */
+    if (on && !peel) {
+      peel = new Audio('assets/sound/peel.m4a');
+      peel.preload = 'auto';
+      peel.volume = 0.45;
     }
     if (soundBtn) {
       soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -135,6 +142,15 @@
     clip.playbackRate = 0.92 + Math.random() * 0.16;
     clip.currentTime = 0;
     var p = clip.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+
+  /* Same rules as the page turn: only with Sound on, only in the book (the
+     phone page has no sound toggle), and not for a card a link opened on load. */
+  document.getElementById('insert').addEventListener('card:open', function (e) {
+    if (!soundOn || !peel || flat.active || !e.detail.animate) return;
+    peel.currentTime = 0;
+    var p = peel.play();
     if (p && p.catch) p.catch(function () {});
   });
 
