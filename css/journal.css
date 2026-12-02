@@ -998,33 +998,62 @@ h1.display {
    put Experience 24px over the sheet. */
 .tl-note { margin: .1rem 0 0; font-size: .84rem; line-height: 1.42; color: var(--ink-soft); }
 
-/* The skim layer. Plain on purpose: this is the part a recruiter scans, and
-   craft here would get in the way of reading it fast. */
-.toolbox {
-  margin-top: .96rem;
-  padding-top: .84rem;
-  border-top: 1px dashed rgba(201, 142, 142, .6);
-  max-width: 54ch;
+/* ---------- skills: index cards ----------
+   One lined index card per group, taped on, each headed by a dark label
+   tab like the boxes in the "my top five" reference she chose. The tab sits
+   above the card's red margin line and every skill gets its own ruled line,
+   so the groups read as separate things and each skill as one item. The
+   rule lines are a repeating gradient set to the list's own line-height, so
+   text always sits on a line whatever the font size. */
+.skillcards {
+  --rule: 1.45rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.2rem;
+  align-items: start;
+  margin-top: 1.4rem;
 }
-.toolbox__label {
-  margin: 0 0 .3rem;
+.skillcard {
+  position: relative;
+  padding: .55rem .7rem .5rem;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(46, 38, 33, .1), 0 3px 8px rgba(46, 38, 33, .1);
+  transform: rotate(-1.2deg);
+}
+.skillcard:nth-child(2) { transform: rotate(1deg); }
+.skillcard:nth-child(3) { transform: rotate(.6deg); }
+.skillcard:nth-child(4) { transform: rotate(-.9deg); }
+/* the teal tape holding each card on */
+.skillcard::before {
+  content: "";
+  position: absolute;
+  top: -.5rem; left: 50%;
+  width: 3.4rem; height: 1rem;
+  background: rgb(156 202 198 / .7);
+  transform: translateX(-50%) rotate(-3deg);
+  pointer-events: none;
+}
+.skillcard__tab {
+  margin: 0;
+  padding: .22rem 0;
+  background: var(--ink);
+  color: var(--page);
   font-size: .62rem; font-weight: 700;
-  letter-spacing: .12em; text-transform: uppercase;
-  color: var(--cover-edge);
+  letter-spacing: .18em; text-transform: uppercase;
+  text-align: center;
 }
-.toolbox__set {
+.skillcard__list {
   list-style: none;
-  display: flex; flex-wrap: wrap;
-  gap: .3rem .35rem;
-  margin: 0 0 .6rem; padding: 0;
+  margin: .45rem 0 0; padding: 0;
+  border-top: 1.5px solid #E9A2A2;       /* the index card's red line */
+  background: repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px),
+                                        #DCE6EE calc(var(--rule) - 1px) var(--rule));
 }
-.toolbox__set:last-child { margin-bottom: 0; }
-.toolbox__set li {
-  font-size: .73rem; font-weight: 500;
-  padding: .16rem .45rem;
-  border-radius: 4px;
-  background: var(--page-2);
-  color: var(--ink-soft);
+.skillcard__list li {
+  font-size: .82rem;
+  line-height: var(--rule);
+  padding-left: .15rem;
+  color: var(--ink);
 }
 
 /* ---------- art: the sticker sheet ----------
@@ -1706,8 +1735,7 @@ h1.display {
   .timeline::after { display: none; }   /* one column, one spine */
   .tl-note  { display: block; font-size: .82rem; }
 
-  .toolbox__set li { font-size: .74rem; padding: .16rem .45rem; }
-  .toolbox__set    { gap: .3rem .35rem; margin-bottom: .6rem; }
+  .skillcards { gap: 1.4rem 1rem; }
   .case-facts { grid-template-columns: 1fr; gap: .5rem; }
 }
 
@@ -1932,17 +1960,16 @@ h1.display {
   /* Below 700px tall even the current role's description does not fit: the
      four entries plus skills come to 531px against a 467px sheet on a 375x667
      phone. Experience falls back to the spine -- dates, role, employer -- with
-     the toolbox still carrying the skills. Measured, not guessed. */
+     the skill cards still carrying the skills. Measured, not guessed. */
   .tl-note  { display: none; }
   .tl-when  { font-size: .95rem; }
   .tl-what  { font-size: .9rem; }
   .tl-where { font-size: .74rem; }
   .tl-note  { font-size: .76rem; line-height: 1.32; }
 
-  .toolbox        { margin-top: .55rem; padding-top: .5rem; }
-  .toolbox__label { font-size: .58rem; margin-bottom: .2rem; }
-  .toolbox__set   { gap: .22rem .28rem; margin-bottom: .4rem; }
-  .toolbox__set li { font-size: .68rem; padding: .12rem .38rem; }
+  .skillcards { --rule: 1.15rem; margin-top: .7rem; gap: .9rem .8rem; }
+  .skillcard  { padding: .4rem .55rem .35rem; }
+  .skillcard__list li { font-size: .7rem; }
 
   .contents-grid { margin-top: .7rem; gap: .6rem .9rem; }
   .stickersheet  { margin-top: .7rem; }
