@@ -921,19 +921,27 @@ h1.display {
   max-width: 780px;
 }
 .tl-item { position: relative; padding-left: 1.75rem; }
-/* Uju's own striped washi tape (drawn in Procreate, turned upright), stretched
-   down each entry. The old strip was a flat blue that sat outside the
-   palette; this one is drawn, so it carries the hand of the cover. */
-.tl-item::before {
+/* One continuous spine of washi tape down each column, so the entries read
+   as a timeline joined by the same strip. The stripes are Uju's tape (the two
+   pinks sampled from her Procreate drawing) set on a diagonal and repeated,
+   so the pattern runs unbroken however tall the column is. Drawn as a
+   gradient, not her image stretched: a stretched image changed stripe width
+   from entry to entry. The second spine sits at the start of column two
+   (50% plus half the 2.6rem gap). */
+.timeline { position: relative; }
+.timeline::before,
+.timeline::after {
   content: "";
   position: absolute;
-  left: .25rem; top: .1rem; bottom: .1rem;
+  top: .1rem; bottom: .1rem;
   width: 15px;
-  background: url("../assets/ui/washi-stripes.png") center / 100% 100% no-repeat;
+  background: repeating-linear-gradient(135deg,
+                #E3B4AA 0 6px, #D49484 6px 12px);
   opacity: .85;
-  transform: rotate(.6deg);
+  pointer-events: none;
 }
-.tl-item:nth-child(even)::before { transform: rotate(-.8deg); }
+.timeline::before { left: .25rem; transform: rotate(.3deg); }
+.timeline::after  { left: calc(50% + 1.3rem + .25rem); transform: rotate(-.3deg); }
 .tl-when {
   font-family: var(--font-loop);
   font-size: 1.02rem; line-height: 1.15;
@@ -1654,6 +1662,7 @@ h1.display {
   /* Experience: one column, and the notes come BACK. They were being hidden
      to save height on a page that could not scroll. */
   .timeline { grid-template-columns: 1fr; gap: .7rem; }
+  .timeline::after { display: none; }   /* one column, one spine */
   .tl-note  { display: block; font-size: .82rem; }
 
   .toolbox__set li { font-size: .74rem; padding: .16rem .45rem; }
