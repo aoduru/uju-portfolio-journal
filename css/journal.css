@@ -718,7 +718,7 @@ h1.display {
    the star's points. */
 .ask { position: relative; }
 .ask::after,
-.tl-item:first-child::after,
+.tl-item::after,
 .contact-label::after {
   content: "";
   position: absolute;
@@ -732,13 +732,17 @@ h1.display {
   background-image: url("../assets/ui/star-1.png");
   transform: rotate(14deg);
 }
-/* On the tape spine, beside the current role. */
-.tl-item:first-child::after {
+/* On the tape spine, one beside each entry -- the three drawings in turn,
+   each tilted its own way. */
+.tl-item::after {
   top: -.55rem; left: -.15rem;
   width: 1.7rem; height: 1.7rem;
   background-image: url("../assets/ui/star-3.png");
   transform: rotate(-12deg);
 }
+.tl-item:nth-child(2)::after { background-image: url("../assets/ui/star-1.png"); transform: rotate(9deg); }
+.tl-item:nth-child(3)::after { background-image: url("../assets/ui/star-2.png"); transform: rotate(-4deg); }
+.tl-item:nth-child(4)::after { background-image: url("../assets/ui/star-1.png"); transform: rotate(16deg); }
 .contact-label::after {
   top: -1.2rem; right: -1rem;
   width: 2.8rem; height: 2.8rem;
