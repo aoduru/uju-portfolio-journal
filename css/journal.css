@@ -1457,14 +1457,13 @@ h1.display {
   padding: clamp(1.5rem, 3vw, 2.3rem);
 }
 .insert[hidden], .scrim[hidden] { display: none; }
-/* The shadow lives on a pseudo-element so the card's own animation only ever
-   touches transform and opacity, which the compositor can take. Animating a
-   box-shadow would put the whole flight on the main thread. */
-.insert::after {
-  content: "";
-  position: absolute; inset: 0; z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
+/* The shadow sits on the card itself. It used to live on an ::after stretched
+   over the card, but .insert scrolls, and an absolute child of a scroller
+   scrolls WITH the content -- so on a long case study the pseudo's bottom
+   edge and its shadow rode up into the middle of the card and read as a
+   second page lying on top. The shadow is static, never animated, so the
+   flight still only touches transform and opacity. */
+.insert {
   box-shadow: 0 10px 24px rgba(99, 67, 67, .22), 0 36px 70px rgba(99, 67, 67, .26);
 }
 .insert__close {
