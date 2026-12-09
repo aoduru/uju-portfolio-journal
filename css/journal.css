@@ -690,7 +690,17 @@ h1.display {
   border-bottom: 1px solid rgba(46, 38, 33, .12);
   font-size: 1rem;
 }
-.receipt__list li::before { content: "1 \00d7  "; color: var(--ink-soft); }
+/* A ticked box per line: a checklist, not quantities on a bill. */
+.receipt__list li { display: flex; align-items: center; gap: .6rem; }
+.receipt__list li::before {
+  content: "\2713";
+  flex: none;
+  display: inline-grid; place-items: center;
+  width: 1.05em; height: 1.05em;
+  border: 1.5px solid var(--ink-soft); border-radius: 2px;
+  font-size: .9em; line-height: 1; font-weight: 700;
+  color: var(--ink);
+}
 
 /* The one question she wants asked. Set apart by colour and size, because it
    is the hook, not another fun fact. */
