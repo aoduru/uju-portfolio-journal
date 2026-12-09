@@ -419,26 +419,41 @@
           </div>
           <div class="face face--verso">
             <div class="face__flat">
-              <!-- content--art makes the page a flex column so the grid takes
+              <!-- content--art makes the page a flex column so the envelopes take
                    whatever height the heading leaves. See journal.css. -->
               <div class="content content--page content--art">
                 <h2 class="display">Art</h2>
-
-                <!-- Generated from assets/art/manifest.json, which the pipeline
-                     in assets/art/README.md writes. Adding a piece is a re-run
-                     there plus a copy of display/ + thumb/ + manifest.json, not
-                     an edit here. Split across the spread, nine on the left. -->
-                <ul class="stickersheet">
-                  <li><button class="art-piece" type="button" data-art="img-1002" data-orient="portrait" aria-label="Artwork 1" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/img-1002.jpg" alt="Artwork 1" decoding="async"></button></li>
-                  <li><button class="art-piece" type="button" data-art="untitled-artwork-10" data-orient="portrait" aria-label="Artwork 2" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-10.jpg" alt="Artwork 2" decoding="async"></button></li>
-                  <li><button class="art-piece" type="button" data-art="knight-and-boy" data-orient="landscape" aria-label="Artwork 3" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/knight-and-boy.jpg" alt="Artwork 3" decoding="async"></button></li>
-                  <li><button class="art-piece" type="button" data-art="untitled-artwork-12" data-orient="portrait" aria-label="Artwork 4" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-12.jpg" alt="Artwork 4" decoding="async"></button></li>
-                  <li><button class="art-piece" type="button" data-art="untitled-artwork-15" data-orient="portrait" aria-label="Artwork 5" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-15.jpg" alt="Artwork 5" decoding="async"></button></li>
-                  <li><button class="art-piece" type="button" data-art="untitled-artwork-16" data-orient="landscape" aria-label="Artwork 6" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-16.jpg" alt="Artwork 6" decoding="async"></button></li>
-                  <li><button class="art-piece" type="button" data-art="untitled-artwork-18" data-orient="portrait" aria-label="Artwork 7" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-18.jpg" alt="Artwork 7" decoding="async"></button></li>
-                  <li><button class="art-piece" type="button" data-art="untitled-artwork-2" data-orient="portrait" aria-label="Artwork 8" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-2.jpg" alt="Artwork 8" decoding="async"></button></li>
-                  <li><button class="art-piece" type="button" data-art="untitled-artwork-4" data-orient="portrait" aria-label="Artwork 9" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-4.jpg" alt="Artwork 9" decoding="async"></button></li>
-                </ul>
+                <!-- The Art spread is envelopes only: one per medium, two a page.
+                     Each holds every piece in that medium. The hidden list under
+                     each envelope is what its card shows, and what makes
+                     "#art/<slug>" open a piece directly. Generated from
+                     assets/art/manifest.json (title, medium). -->
+                <div class="envelopes">
+                  <button class="envelope" type="button" data-envelope="digital" aria-haspopup="dialog" aria-label="Digital, 15 pieces"><span class="envelope__back" aria-hidden="true"></span><span class="envelope__prints" aria-hidden="true"><img src="assets/art/thumb/digital-01.jpg" alt="" loading="lazy" decoding="async"><img src="assets/art/thumb/untitled-artwork-10.jpg" alt="" loading="lazy" decoding="async"><img src="assets/art/thumb/knight-and-boy.jpg" alt="" loading="lazy" decoding="async"><img src="assets/art/thumb/untitled-artwork-12.jpg" alt="" loading="lazy" decoding="async"></span><span class="envelope__pocket" aria-hidden="true"></span><span class="envelope__label" aria-hidden="true">Digital<small>15</small></span></button>
+                  <button class="envelope" type="button" data-envelope="oil" aria-haspopup="dialog" aria-label="Oil, 3 pieces"><span class="envelope__back" aria-hidden="true"></span><span class="envelope__prints" aria-hidden="true"><img src="assets/art/thumb/oil-01.jpg" alt="" loading="lazy" decoding="async"><img src="assets/art/thumb/oil-02.jpg" alt="" loading="lazy" decoding="async"><img src="assets/art/thumb/oil-03.jpg" alt="" loading="lazy" decoding="async"></span><span class="envelope__pocket" aria-hidden="true"></span><span class="envelope__label" aria-hidden="true">Oil<small>3</small></span></button>
+                  <ul class="envelope__pieces" id="envelope-digital" data-title="Digital" hidden>
+                    <li><button class="art-piece" type="button" data-art="digital-01" data-orient="portrait" aria-label="Girl with Locs" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/digital-01.jpg" alt="Girl with Locs" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="untitled-artwork-10" data-orient="portrait" aria-label="Marsai Martin" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-10.jpg" alt="Marsai Martin" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="knight-and-boy" data-orient="landscape" aria-label="Kim Possible Medieval Alternate Universe" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/knight-and-boy.jpg" alt="Kim Possible Medieval Alternate Universe" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="untitled-artwork-12" data-orient="portrait" aria-label="Kate Sharma Bridgerton" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-12.jpg" alt="Kate Sharma Bridgerton" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="untitled-artwork-15" data-orient="portrait" aria-label="Character Design Practice" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-15.jpg" alt="Character Design Practice" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="untitled-artwork-16" data-orient="landscape" aria-label="Mountains" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-16.jpg" alt="Mountains" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="untitled-artwork-18" data-orient="portrait" aria-label="Camp Rock: Mitchie" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-18.jpg" alt="Camp Rock: Mitchie" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="untitled-artwork-2" data-orient="portrait" aria-label="Keke Palmer" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-2.jpg" alt="Keke Palmer" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="untitled-artwork-4" data-orient="portrait" aria-label="2 Jordanian Girls" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-4.jpg" alt="2 Jordanian Girls" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="untitled-artwork-6" data-orient="portrait" aria-label="Queen Charlotte Bridgerton" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-6.jpg" alt="Queen Charlotte Bridgerton" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="character-lineup" data-orient="landscape" aria-label="Character Design Sheet" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/character-lineup.jpg" alt="Character Design Sheet" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="character-trio" data-orient="portrait" aria-label="Character Design Pose" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/character-trio.jpg" alt="Character Design Pose" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="untitled-artwork-9" data-orient="portrait" aria-label="One Piece: Red" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-9.jpg" alt="One Piece: Red" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="untitled-artwork" data-orient="landscape" aria-label="Hamnet Fan Art" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork.jpg" alt="Hamnet Fan Art" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="princess-protection-program" data-orient="portrait" aria-label="Princess Protection Program" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/princess-protection-program.jpg" alt="Princess Protection Program" loading="lazy" decoding="async"></button></li>
+                  </ul>
+                  <ul class="envelope__pieces" id="envelope-oil" data-title="Oil" hidden>
+                    <li><button class="art-piece" type="button" data-art="oil-01" data-orient="landscape" aria-label="Still Life" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/oil-01.jpg" alt="Still Life" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="oil-02" data-orient="portrait" aria-label="Portrait in Progress" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/oil-02.jpg" alt="Portrait in Progress" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="oil-03" data-orient="portrait" aria-label="Girl in White Top" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/oil-03.jpg" alt="Girl in White Top" loading="lazy" decoding="async"></button></li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -449,14 +464,23 @@
           <div class="face face--recto">
             <div class="face__flat">
               <div class="content content--page content--art content--art-r">
-                <ul class="stickersheet">
-                  <li><button class="art-piece" type="button" data-art="untitled-artwork-6" data-orient="portrait" aria-label="Artwork 10" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-6.jpg" alt="Artwork 10" decoding="async"></button></li>
-                  <li><button class="art-piece" type="button" data-art="character-lineup" data-orient="landscape" aria-label="Artwork 11" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/character-lineup.jpg" alt="Artwork 11" decoding="async"></button></li>
-                  <li><button class="art-piece" type="button" data-art="character-trio" data-orient="portrait" aria-label="Artwork 12" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/character-trio.jpg" alt="Artwork 12" decoding="async"></button></li>
-                  <li><button class="art-piece" type="button" data-art="untitled-artwork-9" data-orient="portrait" aria-label="Artwork 13" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork-9.jpg" alt="Artwork 13" decoding="async"></button></li>
-                  <li><button class="art-piece" type="button" data-art="untitled-artwork" data-orient="landscape" aria-label="Artwork 14" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/untitled-artwork.jpg" alt="Artwork 14" decoding="async"></button></li>
-                  <li><button class="art-piece" type="button" data-art="princess-protection-program" data-orient="portrait" aria-label="Artwork 15" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/princess-protection-program.jpg" alt="Artwork 15" decoding="async"></button></li>
-                </ul>
+                <!-- Watercolor and marker; see the note on the left page. -->
+                <div class="envelopes">
+                  <button class="envelope" type="button" data-envelope="watercolor" aria-haspopup="dialog" aria-label="Watercolor, 5 pieces"><span class="envelope__back" aria-hidden="true"></span><span class="envelope__prints" aria-hidden="true"><img src="assets/art/thumb/scan-01.jpg" alt="" loading="lazy" decoding="async"><img src="assets/art/thumb/scan-02.jpg" alt="" loading="lazy" decoding="async"><img src="assets/art/thumb/scan-03.jpg" alt="" loading="lazy" decoding="async"><img src="assets/art/thumb/scan-04.jpg" alt="" loading="lazy" decoding="async"></span><span class="envelope__pocket" aria-hidden="true"></span><span class="envelope__label" aria-hidden="true">Watercolor<small>5</small></span></button>
+                  <button class="envelope" type="button" data-envelope="marker" aria-haspopup="dialog" aria-label="Marker, 3 pieces"><span class="envelope__back" aria-hidden="true"></span><span class="envelope__prints" aria-hidden="true"><img src="assets/art/thumb/marker-01.jpg" alt="" loading="lazy" decoding="async"><img src="assets/art/thumb/marker-02.jpg" alt="" loading="lazy" decoding="async"><img src="assets/art/thumb/marker-03.jpg" alt="" loading="lazy" decoding="async"></span><span class="envelope__pocket" aria-hidden="true"></span><span class="envelope__label" aria-hidden="true">Marker<small>3</small></span></button>
+                  <ul class="envelope__pieces" id="envelope-watercolor" data-title="Watercolor" hidden>
+                    <li><button class="art-piece" type="button" data-art="scan-01" data-orient="landscape" aria-label="Dolores Park" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/scan-01.jpg" alt="Dolores Park" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="scan-02" data-orient="landscape" aria-label="Croissant" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/scan-02.jpg" alt="Croissant" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="scan-03" data-orient="landscape" aria-label="Chicken and Ribs" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/scan-03.jpg" alt="Chicken and Ribs" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="scan-04" data-orient="portrait" aria-label="Cozy Store" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/scan-04.jpg" alt="Cozy Store" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="scan-05" data-orient="landscape" aria-label="Pancakes" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/scan-05.jpg" alt="Pancakes" loading="lazy" decoding="async"></button></li>
+                  </ul>
+                  <ul class="envelope__pieces" id="envelope-marker" data-title="Marker" hidden>
+                    <li><button class="art-piece" type="button" data-art="marker-01" data-orient="portrait" aria-label="Girl with Star" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/marker-01.jpg" alt="Girl with Star" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="marker-02" data-orient="portrait" aria-label="Girl with Short Hair" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/marker-02.jpg" alt="Girl with Short Hair" loading="lazy" decoding="async"></button></li>
+                    <li><button class="art-piece" type="button" data-art="marker-03" data-orient="portrait" aria-label="Girl with Dress" aria-haspopup="dialog"><img class="art-piece__shot" src="assets/art/thumb/marker-03.jpg" alt="Girl with Dress" loading="lazy" decoding="async"></button></li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>

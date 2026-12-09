@@ -1,152 +1,288 @@
 [
   {
-    "slug": "img-1002",
-    "title": "",
-    "display": "assets/art/display/img-1002.jpg",
-    "thumb": "assets/art/thumb/img-1002.jpg",
-    "width": 1445,
-    "height": 2000,
-    "aspect": 0.723,
-    "orientation": "portrait"
-  },
-  {
     "slug": "untitled-artwork-10",
-    "title": "",
+    "title": "Marsai Martin",
     "display": "assets/art/display/untitled-artwork-10.jpg",
     "thumb": "assets/art/thumb/untitled-artwork-10.jpg",
     "width": 1390,
     "height": 2000,
     "aspect": 0.695,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "medium": "Digital"
   },
   {
     "slug": "knight-and-boy",
-    "title": "",
+    "title": "Kim Possible Medieval Alternate Universe",
     "display": "assets/art/display/knight-and-boy.jpg",
     "thumb": "assets/art/thumb/knight-and-boy.jpg",
     "width": 2000,
     "height": 1404,
     "aspect": 1.425,
-    "orientation": "landscape"
+    "orientation": "landscape",
+    "medium": "Digital"
   },
   {
     "slug": "untitled-artwork-12",
-    "title": "",
+    "title": "Kate Sharma Bridgerton",
     "display": "assets/art/display/untitled-artwork-12.jpg",
     "thumb": "assets/art/thumb/untitled-artwork-12.jpg",
     "width": 1390,
     "height": 2000,
     "aspect": 0.695,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "medium": "Digital"
   },
   {
     "slug": "untitled-artwork-15",
-    "title": "",
+    "title": "Character Design Practice",
     "display": "assets/art/display/untitled-artwork-15.jpg",
     "thumb": "assets/art/thumb/untitled-artwork-15.jpg",
     "width": 1390,
     "height": 2000,
     "aspect": 0.695,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "medium": "Digital"
   },
   {
     "slug": "untitled-artwork-16",
-    "title": "",
+    "title": "Mountains",
     "display": "assets/art/display/untitled-artwork-16.jpg",
     "thumb": "assets/art/thumb/untitled-artwork-16.jpg",
     "width": 2000,
     "height": 1333,
     "aspect": 1.5,
-    "orientation": "landscape"
+    "orientation": "landscape",
+    "medium": "Digital"
   },
   {
     "slug": "untitled-artwork-18",
-    "title": "",
+    "title": "Camp Rock: Mitchie",
     "display": "assets/art/display/untitled-artwork-18.jpg",
     "thumb": "assets/art/thumb/untitled-artwork-18.jpg",
     "width": 1545,
     "height": 2000,
     "aspect": 0.772,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "medium": "Digital"
   },
   {
     "slug": "untitled-artwork-2",
-    "title": "",
+    "title": "Keke Palmer",
     "display": "assets/art/display/untitled-artwork-2.jpg",
     "thumb": "assets/art/thumb/untitled-artwork-2.jpg",
     "width": 1862,
     "height": 2000,
     "aspect": 0.931,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "medium": "Digital"
   },
   {
     "slug": "untitled-artwork-4",
-    "title": "",
+    "title": "2 Jordanian Girls",
     "display": "assets/art/display/untitled-artwork-4.jpg",
     "thumb": "assets/art/thumb/untitled-artwork-4.jpg",
     "width": 1499,
     "height": 2000,
     "aspect": 0.75,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "medium": "Digital"
   },
   {
     "slug": "untitled-artwork-6",
-    "title": "",
+    "title": "Queen Charlotte Bridgerton",
     "display": "assets/art/display/untitled-artwork-6.jpg",
     "thumb": "assets/art/thumb/untitled-artwork-6.jpg",
     "width": 1390,
     "height": 2000,
     "aspect": 0.695,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "medium": "Digital"
   },
   {
     "slug": "character-lineup",
-    "title": "",
+    "title": "Character Design Sheet",
     "display": "assets/art/display/character-lineup.jpg",
     "thumb": "assets/art/thumb/character-lineup.jpg",
     "width": 2000,
     "height": 917,
     "aspect": 2.181,
-    "orientation": "landscape"
+    "orientation": "landscape",
+    "medium": "Digital"
   },
   {
     "slug": "character-trio",
-    "title": "",
+    "title": "Character Design Pose",
     "display": "assets/art/display/character-trio.jpg",
     "thumb": "assets/art/thumb/character-trio.jpg",
     "width": 1294,
     "height": 2000,
     "aspect": 0.647,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "medium": "Digital"
   },
   {
     "slug": "untitled-artwork-9",
-    "title": "",
+    "title": "One Piece: Red",
     "display": "assets/art/display/untitled-artwork-9.jpg",
     "thumb": "assets/art/thumb/untitled-artwork-9.jpg",
     "width": 1390,
     "height": 2000,
     "aspect": 0.695,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "medium": "Digital"
   },
   {
     "slug": "untitled-artwork",
-    "title": "",
+    "title": "Hamnet Fan Art",
     "display": "assets/art/display/untitled-artwork.jpg",
     "thumb": "assets/art/thumb/untitled-artwork.jpg",
     "width": 2000,
     "height": 1294,
     "aspect": 1.546,
-    "orientation": "landscape"
+    "orientation": "landscape",
+    "medium": "Digital"
   },
   {
     "slug": "princess-protection-program",
-    "title": "",
+    "title": "Princess Protection Program",
     "display": "assets/art/display/princess-protection-program.jpg",
     "thumb": "assets/art/thumb/princess-protection-program.jpg",
     "width": 1545,
     "height": 2000,
     "aspect": 0.772,
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "medium": "Digital"
+  },
+  {
+    "slug": "scan-01",
+    "title": "Dolores Park",
+    "display": "assets/art/display/scan-01.jpg",
+    "thumb": "assets/art/thumb/scan-01.jpg",
+    "width": 1600,
+    "height": 1120,
+    "aspect": 1.429,
+    "orientation": "landscape",
+    "medium": "Watercolor"
+  },
+  {
+    "slug": "scan-02",
+    "title": "Croissant",
+    "display": "assets/art/display/scan-02.jpg",
+    "thumb": "assets/art/thumb/scan-02.jpg",
+    "width": 1600,
+    "height": 1127,
+    "aspect": 1.42,
+    "orientation": "landscape",
+    "medium": "Watercolor"
+  },
+  {
+    "slug": "scan-03",
+    "title": "Chicken and Ribs",
+    "display": "assets/art/display/scan-03.jpg",
+    "thumb": "assets/art/thumb/scan-03.jpg",
+    "width": 1600,
+    "height": 1123,
+    "aspect": 1.425,
+    "orientation": "landscape",
+    "medium": "Watercolor"
+  },
+  {
+    "slug": "scan-04",
+    "title": "Cozy Store",
+    "display": "assets/art/display/scan-04.jpg",
+    "thumb": "assets/art/thumb/scan-04.jpg",
+    "width": 789,
+    "height": 1600,
+    "aspect": 0.493,
+    "orientation": "portrait",
+    "medium": "Watercolor"
+  },
+  {
+    "slug": "scan-05",
+    "title": "Pancakes",
+    "display": "assets/art/display/scan-05.jpg",
+    "thumb": "assets/art/thumb/scan-05.jpg",
+    "width": 1600,
+    "height": 1124,
+    "aspect": 1.423,
+    "orientation": "landscape",
+    "medium": "Watercolor"
+  },
+  {
+    "slug": "oil-01",
+    "title": "Still Life",
+    "display": "assets/art/display/oil-01.jpg",
+    "thumb": "assets/art/thumb/oil-01.jpg",
+    "width": 1600,
+    "height": 1261,
+    "aspect": 1.269,
+    "orientation": "landscape",
+    "medium": "Oil"
+  },
+  {
+    "slug": "oil-02",
+    "title": "Portrait in Progress",
+    "display": "assets/art/display/oil-02.jpg",
+    "thumb": "assets/art/thumb/oil-02.jpg",
+    "width": 1144,
+    "height": 1600,
+    "aspect": 0.715,
+    "orientation": "portrait",
+    "medium": "Oil"
+  },
+  {
+    "slug": "oil-03",
+    "title": "Girl in White Top",
+    "display": "assets/art/display/oil-03.jpg",
+    "thumb": "assets/art/thumb/oil-03.jpg",
+    "width": 1204,
+    "height": 1600,
+    "aspect": 0.752,
+    "orientation": "portrait",
+    "medium": "Oil"
+  },
+  {
+    "slug": "digital-01",
+    "title": "Girl with Locs",
+    "display": "assets/art/display/digital-01.jpg",
+    "thumb": "assets/art/thumb/digital-01.jpg",
+    "width": 1083,
+    "height": 1600,
+    "aspect": 0.677,
+    "orientation": "portrait",
+    "medium": "Digital"
+  },
+  {
+    "slug": "marker-01",
+    "title": "Girl with Star",
+    "display": "assets/art/display/marker-01.jpg",
+    "thumb": "assets/art/thumb/marker-01.jpg",
+    "width": 1116,
+    "height": 1600,
+    "aspect": 0.698,
+    "orientation": "portrait",
+    "medium": "Marker"
+  },
+  {
+    "slug": "marker-02",
+    "title": "Girl with Short Hair",
+    "display": "assets/art/display/marker-02.jpg",
+    "thumb": "assets/art/thumb/marker-02.jpg",
+    "width": 1072,
+    "height": 1600,
+    "aspect": 0.67,
+    "orientation": "portrait",
+    "medium": "Marker"
+  },
+  {
+    "slug": "marker-03",
+    "title": "Girl with Dress",
+    "display": "assets/art/display/marker-03.jpg",
+    "thumb": "assets/art/thumb/marker-03.jpg",
+    "width": 760,
+    "height": 1600,
+    "aspect": 0.475,
+    "orientation": "portrait",
+    "medium": "Marker"
   }
 ]

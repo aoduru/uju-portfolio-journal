@@ -91,19 +91,51 @@
     return frag;
   };
 
+  /* An envelope: its medium as the title, then every piece in that medium.
+     The list already sits hidden under the envelope, so it is cloned the
+     same way a case study is. The pieces are ordinary .art-piece buttons,
+     so clicking one opens it through the same path as the grid. */
+  CardOverlay.prototype._envelopeBody = function (btn) {
+    var src = document.getElementById('envelope-' + btn.dataset.envelope);
+    if (!src) return null;
+    var frag = document.createDocumentFragment();
+    var h = document.createElement('h2');
+    h.className = 'insert__title';
+    h.id = 'insertTitle';
+    h.textContent = src.dataset.title || '';
+    frag.appendChild(h);
+    var list = src.cloneNode(true);
+    list.removeAttribute('hidden');
+    list.removeAttribute('id');
+    list.className = 'stickersheet envelope-grid';
+    frag.appendChild(list);
+    return frag;
+  };
+
   /* ---------- open ---------- */
   CardOverlay.prototype.open = function (btn, opts) {
     opts = opts || {};
+    /* Measured before anything closes: a piece opened from inside an
+       envelope's card is about to be torn out of the DOM with it, and a
+       detached button has no box to fly from. */
+    var from = btn.getBoundingClientRect();
     if (this.isOpen()) this.close(true);
 
-    var isCase = !!btn.dataset.case;
-    var slug   = isCase ? btn.dataset.case : btn.dataset.art;
-    var body   = isCase ? this._caseBody(btn) : this._artBody(btn);
+    var kind = btn.dataset.case ? 'case' : (btn.dataset.envelope ? 'envelope' : 'art');
+    var isCase = kind === 'case';
+    var slug = isCase ? btn.dataset.case
+             : kind === 'envelope' ? 'envelope-' + btn.dataset.envelope
+             : btn.dataset.art;
+    var body = isCase ? this._caseBody(btn)
+             : kind === 'envelope' ? this._envelopeBody(btn)
+             : this._artBody(btn);
     if (!body) return;
 
     this.body.innerHTML = '';
     this.body.appendChild(body);
-    this.card.classList.toggle('insert--art', !isCase);
+    this.card.classList.toggle('insert--art', kind === 'art');
+    this.card.classList.toggle('insert--envelope', kind === 'envelope');
+    this.body.scrollTop = 0; this.card.scrollTop = 0;
 
     this.prevFocus = document.activeElement;
     this.source = btn;
@@ -114,8 +146,9 @@
     this.card.hidden  = false;
     this.card.setAttribute('aria-labelledby', 'insertTitle');
 
-    if (!reduced && opts.animate !== false) {
-      var from = btn.getBoundingClientRect();
+    /* A hidden source (a piece only in an envelope, reopened by Back) has a
+       zero box; flying from a point would look broken, so it just appears. */
+    if (!reduced && opts.animate !== false && from.width > 0) {
       var to   = this.card.getBoundingClientRect();
       try { this.card.animate(flyFrames(from, to), { duration: FLY_MS, easing: 'cubic-bezier(.22,.7,.3,1)' }); }
       catch (err) { /* no WAAPI: the card is already in place and visible */ }
@@ -188,7 +221,9 @@
   };
 
   CardOverlay.prototype.openBySlug = function (page, slug, opts) {
-    var sel = page === 'art'
+    var env = page === 'art' && /^envelope-/.test(slug);
+    var sel = env ? '.envelope[data-envelope="' + slug.replace(/^envelope-/, '') + '"]'
+      : page === 'art'
       ? '.art-piece[data-art="' + slug + '"]'
       : '.plate[data-case="' + slug + '"]';
     var btn = document.querySelector(sel);
@@ -200,7 +235,7 @@
     var self = this;
 
     document.addEventListener('click', function (e) {
-      var btn = e.target.closest && e.target.closest('.plate, .art-piece');
+      var btn = e.target.closest && e.target.closest('.plate, .art-piece, .envelope');
       if (btn) { self.open(btn); return; }
       if (e.target === self.scrim) self.close();
     });

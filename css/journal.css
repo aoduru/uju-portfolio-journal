@@ -1226,6 +1226,104 @@ h1.display {
 }
 .stickersheet li .art-piece.is-source { transform: rotate(0deg) rotate3d(1, -1, 0, 20deg) translateZ(18px); }
 
+/* ---------- art: the envelopes ----------
+   The whole Art spread: four kraft envelopes, one per medium, two a page,
+   each with a few prints tucked in so the contents show before anyone
+   opens it.
+   Hover (fine pointers only) slides the prints up and fans them; a click
+   or tap opens the card with every piece in that medium.
+   Built from plain boxes inside .face__flat, which is flat already, so
+   nothing here can flatten the book. */
+.envelopes {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem;
+  padding: 1.4rem 9% .8rem;
+}
+.envelope {
+  --kraft:    #CDB592;
+  --kraft-dk: #B39874;
+  position: relative;
+  display: block;
+  width: 100%; height: 100%;
+  min-height: 0;
+  padding: 0; border: 0; background: none;
+  cursor: pointer;
+  font: inherit; color: var(--ink);
+}
+.envelope:nth-child(1) { transform: rotate(-.8deg); }
+.envelope:nth-child(2) { --kraft: #D3BE9E; transform: rotate(1.1deg); }
+.envelope[data-envelope="watercolor"] { --kraft: #C9B08A; }
+.envelope:focus-visible { outline: 2px solid var(--cover-edge); outline-offset: 3px; border-radius: 3px; }
+
+/* The inside of the envelope, seen above the pocket. */
+.envelope__back {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 56%;
+  background: var(--kraft-dk);
+  border-radius: 3px;
+}
+/* The prints stand on a line 30% up, so their feet sit inside the pocket
+   (46% tall) and the rest shows above its rim. A centred, overlapping row,
+   so an envelope with three prints sits as evenly as one with four. */
+.envelope__prints {
+  position: absolute; left: 6%; right: 6%; top: 0; bottom: 30%;
+  display: flex; justify-content: center; align-items: flex-end;
+}
+.envelope__prints img {
+  position: relative;
+  flex: 0 0 30%; width: 30%; margin: 0 -3%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover; object-position: 50% 20%;
+  background: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 3px rgba(46, 38, 33, .22);
+  transition: transform .32s cubic-bezier(.22, .7, .3, 1);
+}
+.envelope__prints img:nth-child(1) { transform: translateY(12%) rotate(-7deg); }
+.envelope__prints img:nth-child(2) { transform: translateY(4%)  rotate(-2deg); }
+.envelope__prints img:nth-child(3) { transform: translateY(8%)  rotate(3deg); }
+.envelope__prints img:nth-child(4) { transform: translateY(14%) rotate(8deg); }
+
+/* The pocket: a front panel with the two side folds drawn as faint
+   diagonals meeting under the label. */
+.envelope__pocket {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 46%;
+  border-radius: 2px 2px 3px 3px;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), rgba(46, 38, 33, .13) 50%, transparent calc(50% + 1px)) left / 50% 100% no-repeat,
+    linear-gradient(to top left,  transparent calc(50% - 1px), rgba(46, 38, 33, .13) 50%, transparent calc(50% + 1px)) right / 50% 100% no-repeat,
+    var(--kraft);
+  box-shadow: 0 2px 4px rgba(46, 38, 33, .18), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+/* A cream tag on the front, written by hand. */
+.envelope__label {
+  position: absolute; left: 50%; bottom: 14%;
+  transform: translateX(-50%) rotate(-3deg);
+  display: flex; align-items: baseline; gap: .3em;
+  padding: .05em .55em .1em;
+  background: var(--page);
+  box-shadow: 0 1px 2px rgba(46, 38, 33, .2);
+  font-family: var(--font-loop);
+  font-size: 1.7rem; line-height: 1.15;
+  white-space: nowrap;
+}
+.envelope__label small { font-family: var(--font-body); font-size: .8rem; color: var(--ink-soft); }
+
+@media (hover: hover) and (pointer: fine) {
+  .envelope:hover .envelope__prints img:nth-child(1) { transform: translate(-14%, -20%) rotate(-12deg); }
+  .envelope:hover .envelope__prints img:nth-child(2) { transform: translate(-4%, -32%) rotate(-3deg); }
+  .envelope:hover .envelope__prints img:nth-child(3) { transform: translate(4%, -30%) rotate(4deg); }
+  .envelope:hover .envelope__prints img:nth-child(4) { transform: translate(14%, -18%) rotate(12deg); }
+}
+.envelope.is-source .envelope__prints img:nth-child(2) { transform: translate(-4%, -32%) rotate(-3deg); }
+@media (prefers-reduced-motion: reduce) {
+  .envelope__prints img { transition: none; }
+}
+
 /* ---------- case body ----------
    Lives in the markup next to its plate so the text is there with JS off.
    cardOverlay.js moves it into the card; it is never shown in place. */
@@ -1739,6 +1837,18 @@ h1.display {
   .art-piece::before, .art-piece::after { width: 22px; height: 9px; }
   .art-piece::before { top: -3px; left: -5px; }
   .art-piece::after  { bottom: -3px; right: -5px; }
+  /* Envelopes: two across, each a fixed height, since nothing on a
+     phone hands them a share of the page. */
+  .envelopes { grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .8rem; padding: 1.2rem 0 0; }
+  .envelope { height: 150px; }
+  .envelope__label { font-size: 1.15rem; }
+  .envelope__label small { font-size: .62rem; }
+  /* The two Art pages are one stretch of scroll on a phone, so the page
+     padding between them would split the four envelopes into two groups. */
+  .content--art:not(.content--art-r) { padding-bottom: 0; }
+  .content--art-r { padding-top: 0; }
+  .content--art-r .envelopes { padding-top: .4rem; }
+  .insert .envelope-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem .7rem; }
 
   /* Experience: one column, and the notes come BACK. They were being hidden
      to save height on a page that could not scroll. */
@@ -1829,6 +1939,18 @@ h1.display {
   border-radius: 2px;
   background: var(--page-2);
 }
+/* An envelope's card: every piece in that medium, taped down the way the
+   pages are, and each one opens on its own. Back returns to the envelope. */
+.insert--envelope { width: min(760px, 92vw); }
+.envelope-grid {
+  list-style: none; margin: 0; padding: 4px 2px 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: .9rem .8rem;
+}
+.envelope-grid .art-piece { display: block; width: 100%; }
+.envelope-grid .art-piece__shot { aspect-ratio: 3 / 4; height: auto; }
+.envelope-grid [data-orient="landscape"] .art-piece__shot { aspect-ratio: 4 / 3; }
 /* ---------- contact ----------
    The sheet every other sheet points at, so it says three things and stops:
    how to reach her, that a resume is available on request, and nothing else.
