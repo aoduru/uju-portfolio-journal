@@ -525,9 +525,10 @@ h1.display {
 .leaf--cover .face--recto .face__flat { container-type: inline-size; }
 .leaf--cover .content--cover {
   position: absolute;
-  /* Centred on the painted box: its body runs ~18-83% across and ~17-41%
-     down the art, so the block is centred on 50.5% / 29%. */
-  top: 29%; left: 18%;
+  /* Centred on the painted box (Dec 9 cover, plain terracotta): its body
+     runs ~16-82% across and ~16-40.5% down the art, so the block is
+     centred on 49.5% / 28.3%. */
+  top: 28.3%; left: 17%;
   width: 65%; height: auto;
   transform: translateY(-50%);
   padding: 0;
