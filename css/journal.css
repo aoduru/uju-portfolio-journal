@@ -1257,6 +1257,10 @@ h1.display {
 .envelope:nth-child(2) { --kraft: #D3BE9E; transform: rotate(1.1deg); }
 .envelope[data-envelope="watercolor"] { --kraft: #C9B08A; }
 .envelope:focus-visible { outline: 2px solid var(--cover-edge); outline-offset: 3px; border-radius: 3px; }
+/* Each envelope sits at the foot of its row, which left a band of bare
+   paper under the heading. Lifted by a share of the row, so the gap moves
+   to the bottom of the page at any size. Book only; see the phone rules. */
+.content--art .envelope { top: -16%; }
 
 /* The inside of the envelope, seen above the pocket. */
 .envelope__back {
@@ -1841,6 +1845,7 @@ h1.display {
      phone hands them a share of the page. */
   .envelopes { grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .8rem; padding: 1.2rem 0 0; }
   .envelope { height: 150px; }
+  .content--art .envelope { top: 0; }
   .envelope__label { font-size: 1.15rem; }
   .envelope__label small { font-size: .62rem; }
   /* The two Art pages are one stretch of scroll on a phone, so the page
