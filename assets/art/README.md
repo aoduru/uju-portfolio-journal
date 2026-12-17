@@ -6,25 +6,19 @@ in Procreate or wherever you drew them). Everything the site serves is generated
 ```
 _originals/   what you drop in, any size
 display/      1600px max, JPEG q82 — what a viewer opens
-thumb/        600px max, JPEG q78 — the grid
+thumb/        600px max, JPEG q78 — the envelopes
 manifest.json the list the gallery reads
 ```
 
-18 pieces: 45MB of originals became 2.5MB of web files, and the whole gallery
-loads as 433KB of thumbnails.
+26 pieces. The site serves about 7.6MB of display images and 0.9MB of thumbnails.
 
 ## Adding new pieces
 
 Drop them in `_originals/` and re-run the pipeline. It reads every png/jpeg
 there, honours phone rotation from EXIF, and rewrites `manifest.json`.
 
-## The one thing only you can do
+## Titles and mediums
 
-Every entry in `manifest.json` has an empty `title`. They are all currently
-called things like `untitled-artwork-12`. Titles become the captions and the alt
-text, so they matter for anyone using a screen reader and for anyone deciding
-whether you can draw. Fill them in — a few words each is plenty.
-
-```json
-{ "slug": "untitled-artwork-12", "title": "", ... }
-```
+Every entry in `manifest.json` has a `title` and a `medium` (Digital, Oil,
+Watercolor or Marker). Titles become the captions and the alt text; the medium
+decides which envelope a piece lives in on the Art page.

@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Uju Duru — Portfolio</title>
+<meta name="description" content="Uju Duru, engineer and designer. Test engineer on Apple Vision Pro and artist. Case studies, engineering projects and paintings, kept in a journal you can page through.">
+<meta property="og:title" content="Uju Duru — Portfolio">
+<meta property="og:description" content="Uju Duru, engineer and designer. Test engineer on Apple Vision Pro and artist. Case studies, engineering projects and paintings, kept in a journal you can page through.">
 
 <!-- Favicon, cropped from the self-portrait so it still reads at 16px. -->
 <link rel="icon" href="assets/icon/favicon.ico" sizes="any">
@@ -60,13 +63,9 @@
             <div class="face__flat">
               <div class="content content--cover">
                 <h1 class="display">Uju Duru</h1>
-                <!-- LIVE TEXT in a band the cover art leaves clear. Never
-                     painted into cover-front.png: the positioning question is
-                     still open and a painted role line means a repaint. -->
-                <p class="kicker cover__role">Engineer &amp; Designer</p>                <!-- The reading illustration came off the cover. The cover art
-                     is going to be drawn and baked whole in Procreate, so the
-                     board stays bare until that lands; .cover-art is still
-                     defined in journal.css as the slot it drops into. -->
+                <!-- Live text in a band the cover art leaves clear, so the role
+                     line can change without repainting cover-front.png. -->
+                <p class="kicker cover__role">Engineer &amp; Designer</p>
               </div>
             </div>
             <div class="sheen" aria-hidden="true"></div>
@@ -74,9 +73,8 @@
           <div class="face face--verso">
             <div class="face__flat">
               <div class="content content--page content--about-l">
-                <!-- Ransom-note heading: each letter its own cut-out scrap. A
-                     stand-in until heading-about-me.png is drawn; the h2 keeps
-                     the real words for screen readers and search. -->
+                <!-- Ransom-note heading: each letter its own cut-out scrap.
+                     The h2 keeps the real words for screen readers and search. -->
                 <h2 class="ransom" aria-label="About me">
                   <span class="ransom__word ransom__word--about" aria-hidden="true"><span class="rl">A</span><span class="rl">b</span><span class="rl">O</span><span class="rl">u</span><span class="rl">T</span></span>
                   <span class="ransom__word ransom__word--me" aria-hidden="true"><span class="rl">M</span><span class="rl">e</span></span>
@@ -372,9 +370,7 @@
               <div class="content content--page">
                 <h2 class="display">Experience</h2>
 
-                <!-- From the resume. Deliberately NOT carried over from it: the
-                     phone number and street location. This page is public and
-                     indexable, and Contact is the back cover. -->
+                <!-- From the resume. Contact details live on the back cover. -->
                 <ol class="timeline">
                   <li class="tl-item tl-item--major">
                     <p class="tl-when">2022 &mdash; now</p>
