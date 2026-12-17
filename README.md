@@ -29,6 +29,7 @@ Plain HTML, CSS and JavaScript. No framework and no build step.
 | `js/cardOverlay.js` | the card that case studies, art pieces and art envelopes open into |
 | `js/flatPage.js` | the phone layout: tabs that scroll instead of turn, deep links, the lit tab |
 | `js/main.js` | starts the engine and the card and keeps the chrome in sync |
+| `css/materiality.css`, `js/materiality.js` | a removable look layer: the leather cover and spine, the boards' overhang, paper-sticker stars, glossy prints |
 | `assets/art/` | art pipeline and `manifest.json` (titles and mediums), see its README |
 | `prototypes/` | the greybox the book's timing was tuned in, and the leather texture generator |
 

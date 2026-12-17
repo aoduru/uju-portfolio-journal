@@ -343,27 +343,14 @@ body {
 .book.is-shut-front .block--l { visibility: hidden; }
 .book.is-shut-back  .block--r { visibility: hidden; }
 
-/* ---------- the shut book invites a click ---------- */
-.sheen {
-  position: absolute; inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(105deg,
-      transparent 38%, rgba(255,255,255,.26) 50%, transparent 62%);
-  background-size: 300% 100%;
-  background-position: var(--sheen, 120%) 0;
-  pointer-events: none;
-}
+/* ---------- the shut book invites a click ----------
+   The hover lift and the hint line do the inviting. There used to be a white
+   sheen sweeping the cover every few seconds; it read as gloss, and a leather
+   board is matte, so it went when the cover became leather. */
 .book:not(.is-open) { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
   .book:not(.is-open):hover { --tilt: 47deg; }
 }
-/* Before the first interaction, a slow sweep every few seconds. */
-@keyframes idlesheen {
-  0%, 62% { background-position: 120% 0; }
-  88%     { background-position: -40% 0; }
-  100%    { background-position: -40% 0; }
-}
-.book.is-fresh .sheen { animation: idlesheen 4.2s ease-in-out infinite; }
 
 /* ---------- the ground ---------- */
 .shadow {
@@ -447,7 +434,6 @@ kbd {
 
 @media (prefers-reduced-motion: reduce) {
   .book, .book-pos, .shadow { transition: none; }
-  .book.is-fresh .sheen { animation: none; }
 }
 
 /* ============================================================
@@ -525,10 +511,10 @@ h1.display {
 .leaf--cover .face--recto .face__flat { container-type: inline-size; }
 .leaf--cover .content--cover {
   position: absolute;
-  /* Centred on the painted box (Dec 9 cover, plain terracotta): its body
-     runs ~16-82% across and ~16-40.5% down the art, so the block is
-     centred on 49.5% / 28.3%. */
-  top: 28.3%; left: 17%;
+  /* Centred on the painted box (Dec 17 cover, a plain rounded label): it
+     runs 16.3-82.1% across and 16.2-40.7% down the art, so the block is
+     centred on 49.2% / 28.5%. */
+  top: 28.5%; left: 16.7%;
   width: 65%; height: auto;
   transform: translateY(-50%);
   padding: 0;
@@ -1276,7 +1262,7 @@ h1.display {
   position: absolute; left: 6%; right: 6%; top: 0; bottom: 30%;
   display: flex; justify-content: center; align-items: flex-end;
 }
-.envelope__prints img {
+.envelope__prints > * {
   position: relative;
   flex: 0 0 30%; width: 30%; margin: 0 -3%;
   aspect-ratio: 3 / 4;
@@ -1286,10 +1272,10 @@ h1.display {
   box-shadow: 0 1px 3px rgba(46, 38, 33, .22);
   transition: transform .32s cubic-bezier(.22, .7, .3, 1);
 }
-.envelope__prints img:nth-child(1) { transform: translateY(12%) rotate(-7deg); }
-.envelope__prints img:nth-child(2) { transform: translateY(4%)  rotate(-2deg); }
-.envelope__prints img:nth-child(3) { transform: translateY(8%)  rotate(3deg); }
-.envelope__prints img:nth-child(4) { transform: translateY(14%) rotate(8deg); }
+.envelope__prints > :nth-child(1) { transform: translateY(12%) rotate(-7deg); }
+.envelope__prints > :nth-child(2) { transform: translateY(4%)  rotate(-2deg); }
+.envelope__prints > :nth-child(3) { transform: translateY(8%)  rotate(3deg); }
+.envelope__prints > :nth-child(4) { transform: translateY(14%) rotate(8deg); }
 
 /* The pocket: a front panel with the two side folds drawn as faint
    diagonals meeting under the label. */
@@ -1318,14 +1304,14 @@ h1.display {
 .envelope__label small { font-family: var(--font-body); font-size: .8rem; color: var(--ink-soft); }
 
 @media (hover: hover) and (pointer: fine) {
-  .envelope:hover .envelope__prints img:nth-child(1) { transform: translate(-14%, -20%) rotate(-12deg); }
-  .envelope:hover .envelope__prints img:nth-child(2) { transform: translate(-4%, -32%) rotate(-3deg); }
-  .envelope:hover .envelope__prints img:nth-child(3) { transform: translate(4%, -30%) rotate(4deg); }
-  .envelope:hover .envelope__prints img:nth-child(4) { transform: translate(14%, -18%) rotate(12deg); }
+  .envelope:hover .envelope__prints > :nth-child(1) { transform: translate(-14%, -20%) rotate(-12deg); }
+  .envelope:hover .envelope__prints > :nth-child(2) { transform: translate(-4%, -32%) rotate(-3deg); }
+  .envelope:hover .envelope__prints > :nth-child(3) { transform: translate(4%, -30%) rotate(4deg); }
+  .envelope:hover .envelope__prints > :nth-child(4) { transform: translate(14%, -18%) rotate(12deg); }
 }
-.envelope.is-source .envelope__prints img:nth-child(2) { transform: translate(-4%, -32%) rotate(-3deg); }
+.envelope.is-source .envelope__prints > :nth-child(2) { transform: translate(-4%, -32%) rotate(-3deg); }
 @media (prefers-reduced-motion: reduce) {
-  .envelope__prints img { transition: none; }
+  .envelope__prints > * { transition: none; }
 }
 
 /* ---------- case body ----------
@@ -1720,7 +1706,7 @@ h1.display {
 
   /* Book furniture, plus the two position readouts -- all of them answers to
      questions a scrolling page never raises. */
-  .block, .shadow, .sheen, .hint, #where, .pager-count { display: none; }
+  .block, .shadow, .hint, #where, .pager-count { display: none; }
   /* No pages turn on a phone, so there is nothing for the sound to play on. */
   .bar__sound { display: none; }
 
