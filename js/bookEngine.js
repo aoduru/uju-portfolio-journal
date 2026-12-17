@@ -321,7 +321,10 @@
          tab order and the screen-reader pass to the spread actually on show,
          which is also what stops a hidden .plate taking a Tab stop. */
       Array.prototype.forEach.call(leaf.querySelectorAll('.face'), function (f) {
-        var visible = f.classList.contains('face--verso') ? turned : !turned;
+        /* Only the open spread counts: the verso of the last turned leaf and
+           the recto of the first unturned one. Every other face is buried in
+           a pile, and must not take a Tab stop or be read aloud. */
+        var visible = f.classList.contains('face--verso') ? (i === self.index - 1) : (i === self.index);
         f.setAttribute('aria-hidden', String(!visible));
         Array.prototype.forEach.call(
           f.querySelectorAll('a, button, [tabindex]'),
