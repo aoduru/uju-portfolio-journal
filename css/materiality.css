@@ -253,6 +253,59 @@ html:not(.thin) .block--l { --lipx: calc(var(--squares) / -2); }
   line-height: 0; border-radius: 2px;
 }
 
+/* ============================================================
+   3. Bookmark flags (Dec 17)
+   ============================================================
+   The section tabs become sticky flags stuck to the edge of the page where
+   each section begins, so they turn with their page: sections you have
+   passed sit on the left, the rest on the right, like a real notebook.
+   materiality.js builds them from the #tabs buttons (one list of names).
+
+   A flag is a child of its LEAF, outside the faces, so it rides the page's
+   rotation. Its two faces follow the same rule as the page's: never
+   opacity/filter on the flag itself, or it flattens and shows its back.
+   36px of it sit under the page; the label is padded past
+   that so a long one ("Case Studies") never slides under. */
+.flag {
+  position: absolute; top: var(--y);
+  left: calc(100% - 36px); width: 196px; height: 48px;
+  transform-style: preserve-3d;
+  border: 0; padding: 0; background: none; cursor: pointer;
+  transition: transform .35s cubic-bezier(.2, .8, .3, 1);
+  font: inherit;
+}
+.flag > span {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding-left: 46px;
+  background: color-mix(in srgb, var(--c) 82%, transparent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .15);
+  font: 700 26px/1 var(--font-loop); color: var(--ink);
+  transform: rotate(var(--r));
+  white-space: nowrap;
+}
+.flag > .flag__b { transform: rotateY(180deg) rotate(var(--r)); padding: 0 46px 0 0; }
+/* You are here: the current flag is pulled out a little. */
+.flag[aria-current="page"] { transform: translateX(20px); }
+@media (hover: hover) and (pointer: fine) {
+  .flag:not([aria-current="page"]):hover { transform: translateX(8px); }
+}
+.flag:focus-visible { outline: none; }
+.flag:focus-visible > span { outline: 2px solid var(--cover-edge); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .flag { transition: none; } }
+
+/* Desktop: the flags replace the tab column, and the fit leaves room for
+   how far they stick out (the visible part, plus the pull). */
+@media (min-width: 701px) {
+  html.has-flags .tabs { display: none; }
+  html.has-flags .book { --book-side: 184px; }
+}
+/* Phone: no book to stick them to; the scrolling tab row stays. */
+@media (max-width: 700px) {
+  .flag { display: none; }
+}
+
 /* Phones: the cover is a flat page at the top of the scroll, with no desk
    under it, so the edges that stand out past the board go. The spine shading
    and groove stay: it is still the front of a book. */

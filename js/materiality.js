@@ -26,6 +26,51 @@
     return d;
   }
 
+  /* ---------- bookmark flags ----------
+     One flag per tab, stuck to the page where that section begins: section
+     k's right-hand page is leaf k's front, so its flag hangs off leaf k.
+     Contact is the back cover, the far side of the last leaf. */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#tabs [data-goto]'));
+  var leavesEl = Array.prototype.slice.call(book.querySelectorAll('.leaf'));
+  var FLAG = [
+    { c: '#DCE7D6', y: '10%', r: '-2deg' },
+    { c: '#E8D49A', y: '27%', r: '1.5deg' },
+    { c: '#C9B6D6', y: '44%', r: '-1deg' },
+    { c: '#A9C6D9', y: '61%', r: '2deg' },
+    { c: '#E7B9A6', y: '78%', r: '-1.5deg' }
+  ];
+  var flagEls = [];
+  if (tabs.length && leavesEl.length) {
+    tabs.forEach(function (t, k) {
+      var leaf = leavesEl[Math.min(k + 1, leavesEl.length - 1)];
+      var f = document.createElement('button');
+      f.type = 'button';
+      f.className = 'flag';
+      f.dataset.flag = t.dataset.goto;
+      var look = FLAG[k % FLAG.length];
+      f.style.cssText = '--c:' + look.c + ';--y:' + look.y + ';--r:' + look.r;
+      var label = t.textContent.trim();
+      f.setAttribute('aria-label', label);
+      f.innerHTML = '<span class="flag__f" aria-hidden="true"></span><span class="flag__b" aria-hidden="true"></span>';
+      f.firstChild.textContent = label; f.lastChild.textContent = label;
+      f.addEventListener('click', function (e) {
+        e.stopPropagation();          // not a page turn, and not a click-away
+        if (window.book) window.book.goToPage(t.dataset.goto);
+      });
+      leaf.appendChild(f);
+      flagEls.push(f);
+    });
+    document.documentElement.classList.add('has-flags');
+    book.addEventListener('book:change', function (e) {
+      flagEls.forEach(function (f) {
+        if (f.dataset.flag === e.detail.page) f.setAttribute('aria-current', 'page');
+        else f.removeAttribute('aria-current');
+      });
+    });
+    /* The tab column was what the book was fitted around; refit for flags. */
+    if (window.book && window.book.layout) window.book.layout(false);
+  }
+
   /* ---------- paper stickers and glossy prints ----------
      The light follows the pointer across the whole PAGE, not just the
      sticker: a star the size of a thumbnail would barely react if you had to

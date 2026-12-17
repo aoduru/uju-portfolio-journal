@@ -169,6 +169,11 @@ body {
      there while being perfectly centred on every desktop size. */
   min-height: 0;
   min-width: 0;
+  /* The single column is the stage's width, not the book's. With the default
+     auto track, a window narrower than the book's 1140px layout box grew the
+     track to 1140 and start-aligned it, so the scaled book sat (1140 - width)/2
+     right of centre -- 58px at 1024 wide. A 0-min track keeps it centred. */
+  grid-template-columns: minmax(0, 1fr);
   /* Deep. The leaves swing a full half-page toward the camera, and a short
      perspective turns that into a 2x loom that swallows the chrome. */
   perspective: 2400px;

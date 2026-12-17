@@ -106,7 +106,11 @@
        drift is corrected the margin only has to cover the perspective's
        effect on HEIGHT, which is small -- measured growth is 0.996 of the
        flat height at a 10deg tilt. */
-    var k    = Math.min((r.width - gut * 2) / (pw * 2), (r.height * 0.96) / ph);
+    /* Anything that sticks out past the pages on either side (the bookmark
+       flags) is declared as --book-side in plain px, so the book is fitted
+       with them rather than letting them run off the screen. */
+    var side = parseFloat(getComputedStyle(this.root).getPropertyValue('--book-side')) || 0;
+    var k    = Math.min((r.width - gut * 2) / (pw * 2 + side * 2), (r.height * 0.96) / ph);
     k = Math.max(MIN_FIT, Math.min(k, MAX_FIT));
     return Math.round(k * 1000) / 1000;
   };
