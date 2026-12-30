@@ -329,27 +329,27 @@
                         <h3>Direction</h3>
                         <p>Directions I considered: using a school ID to set a default age group when the scan and birthday are far apart, parental verification, removing the face scan altogether, or some combination.</p>
                         <p><strong>What I ended up deciding for this case study was that a kid can and should always be able to move to a safer setting without proof.</strong> When the face scan and the age a kid signed up with don't match, the account goes into safe mode. Proof is only needed to <em>gain</em> access, and is never needed to get back to safety.</p>
-                        <p><strong>Ways to verify, tried in order</strong></p>
-                        <div class="case-table"><table><thead><tr><th>Step</th><th>Who it works for</th></tr></thead><tbody><tr><td>Age signal from the device or app store</td><td>Kids whose parents set up the device</td></tr><tr><td>A linked parent vouches</td><td>Kids with a linked parent</td></tr><tr><td>The parent verifies with their own ID</td><td>When vouching isn't enough</td></tr><tr><td>School ID</td><td>Kids without an engaged parent</td></tr><tr><td>Human review</td><td>Anything the steps above can't settle</td></tr><tr><td>Stay in safe mode</td><td>The safe default if nothing verifies</td></tr></tbody></table></div>
+                        <p><strong>Ways to verify I considered</strong></p>
+                        <div class="case-table"><table><thead><tr><th>Option</th><th>Who it works for</th></tr></thead><tbody><tr><td>Age signal from the device or app store</td><td>Kids whose parents set up the device</td></tr><tr><td>A linked parent vouches</td><td>Kids with a linked parent</td></tr><tr><td>The parent verifies with their own ID</td><td>When vouching isn't enough</td></tr><tr><td>School ID</td><td>Kids without an engaged parent</td></tr><tr><td>Human review</td><td>Anything the other options can't settle</td></tr><tr><td>Stay in safe mode</td><td>The safe default if nothing verifies</td></tr></tbody></table></div>
                         <h3>Flow &amp; wireframes</h3>
                         <figure class="case-figure">
-                          <a href="assets/roblox/flow-proposed.png" target="_blank" rel="noopener"><img src="assets/roblox/flow-proposed.png" width="1800" height="1077" loading="lazy" alt="Flowchart of the proposed flow: a mismatch puts the account in safe mode, then a parent lane and a child lane both lead to an age check that ends in either an updated age or a safe restricted state."></a>
+                          <a href="assets/roblox/flow-proposed.png" target="_blank" rel="noopener"><img src="assets/roblox/flow-proposed.png" width="2400" height="1436" loading="lazy" alt="Flowchart of the proposed flow: a mismatch puts the account in safe mode, then a parent lane and a child lane both lead to an age check that ends in either an updated age or a safe restricted state."></a>
                           <figcaption>The proposed flow: a parent path and a child path lead to one age check, so that every outcome keeps the child safe.</figcaption>
                         </figure>
                         <figure class="case-figure case-figure--screen">
-                          <a href="assets/roblox/wf-1-safe-mode.png" target="_blank" rel="noopener"><img src="assets/roblox/wf-1-safe-mode.png" width="1194" height="834" loading="lazy" alt="iPad wireframe: Account Info screen titled 'Your account is in safe mode for now', with Verify my age and Ask for help buttons."></a>
+                          <a href="assets/roblox/wf-1-safe-mode.png" target="_blank" rel="noopener"><img src="assets/roblox/wf-1-safe-mode.png" width="2388" height="1668" loading="lazy" alt="iPad wireframe: Account Info screen titled 'Your account is in safe mode for now', with Ask a parent and Verify another way buttons."></a>
                           <figcaption>1 · Safe mode: the child learns why chat is off, and that games still work.</figcaption>
                         </figure>
                         <figure class="case-figure case-figure--screen">
-                          <a href="assets/roblox/wf-2-parent-email.png" target="_blank" rel="noopener"><img src="assets/roblox/wf-2-parent-email.png" width="1194" height="834" loading="lazy" alt="Wireframe of a Roblox email to a parent: 'Your child's account features have been restricted', with Verify their age and This isn't my child buttons."></a>
+                          <a href="assets/roblox/wf-2-parent-email.png" target="_blank" rel="noopener"><img src="assets/roblox/wf-2-parent-email.png" width="2388" height="1668" loading="lazy" alt="Wireframe of a Roblox email to a parent: 'Your child's account features have been restricted', with Verify their age and This isn't my child buttons."></a>
                           <figcaption>2 · Parent email: parents rarely open Roblox, so the notice goes where they already are.</figcaption>
                         </figure>
                         <figure class="case-figure case-figure--screen">
-                          <a href="assets/roblox/wf-3-verify.png" target="_blank" rel="noopener"><img src="assets/roblox/wf-3-verify.png" width="1194" height="834" loading="lazy" alt="iPad wireframe: Parental Controls screen titled 'Confirm robloxuser234's age', with Continue and Other ways to verify buttons."></a>
-                          <figcaption>3 · Verify: the parent confirms the birthday, with ID only if they aren't verified yet.</figcaption>
+                          <a href="assets/roblox/wf-3-verify.png" target="_blank" rel="noopener"><img src="assets/roblox/wf-3-verify.png" width="2388" height="1668" loading="lazy" alt="iPad wireframe: Parental Controls screen titled 'Confirm robloxuser234's age', with Continue and Other ways to verify buttons."></a>
+                          <figcaption>3 · Verify: the parent confirms the birthday, with an ID or credit card only if they haven't verified their own age yet.</figcaption>
                         </figure>
                         <figure class="case-figure case-figure--screen">
-                          <a href="assets/roblox/wf-4-still-restricted.png" target="_blank" rel="noopener"><img src="assets/roblox/wf-4-still-restricted.png" width="1194" height="834" loading="lazy" alt="iPad wireframe: Parental Controls screen titled 'We couldn't verify robloxuser234's age', with Try again and Request review buttons."></a>
+                          <a href="assets/roblox/wf-4-still-restricted.png" target="_blank" rel="noopener"><img src="assets/roblox/wf-4-still-restricted.png" width="2388" height="1668" loading="lazy" alt="iPad wireframe: Account Info screen titled 'We still couldn't verify your age', with Try again and Request review buttons."></a>
                           <figcaption>4 · Still in safe mode: the child can try again or ask for a review.</figcaption>
                         </figure>
                         <h3>Next steps</h3>
