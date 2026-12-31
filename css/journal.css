@@ -38,10 +38,13 @@
      j descender, so anywhere it sets two lines needs a line-height near 1.35
      or "Uju" collides with "Duru". It ships at 400 only; never ask for a bold. */
   --font-hand: 'Rock Salt', cursive;
-  /* Caveat does the handwritten annotations -- dates, captions, margin notes.
+  /* Playpen Sans does the handwritten annotations -- dates, captions, margin
+     notes. It replaced Caveat, whose small slanted letters were hard to read.
+     It runs much larger at the same size, so big text is set about a quarter
+     smaller than Caveat was.
      Rock Salt stays the NAME alone; it is too tall and too loud for running
      text. */
-  --font-loop: 'Caveat', cursive;
+  --font-loop: 'Playpen Sans', cursive;
   --font-body: 'Inter', system-ui, sans-serif;
 
   /* ---------- the page, and why it is in px ----------
@@ -580,7 +583,7 @@ h1.display {
   padding: .55rem 0 .7rem;
   text-align: center;
   font-family: var(--font-loop);
-  font-size: 1rem;
+  font-size: .95rem;
   color: var(--ink-soft);
 }
 /* ---------- the About spread ----------
@@ -608,7 +611,7 @@ h1.display {
 .ransom__word--about .rl:nth-child(4) { font: 700 2.8rem/1 'Courier New', monospace; background: var(--tan); color: var(--ink); transform: rotate(5deg) translateY(-3px); }
 .ransom__word--about .rl:nth-child(5) { font: 400 2.6rem/1.15 var(--font-hand); background: var(--ink); color: var(--page); transform: rotate(-5deg) translateY(3px); }
 .ransom__word--me .rl:nth-child(1) { font: 800 3.2rem/1 Georgia, serif; background: var(--teal); color: var(--ink); transform: rotate(3deg); }
-.ransom__word--me .rl:nth-child(2) { font: 700 3.1rem/1 var(--font-loop); background: var(--mauve); color: #fff; transform: rotate(-6deg) translateY(5px); }
+.ransom__word--me .rl:nth-child(2) { font: 700 2.6rem/1.1 var(--font-loop); background: var(--mauve); color: #fff; transform: rotate(-6deg) translateY(5px); }
 
 /* Paper scraps: white stock like the plates, a small-caps label in the cover
    red, a few words under it. Tilts are varied by position so no two match. */
@@ -709,7 +712,7 @@ h1.display {
   letter-spacing: .12em; text-transform: uppercase;
   color: #3F6B3C;
 }
-.ask__q { font-family: var(--font-loop); font-size: 2rem; line-height: 1.1; color: var(--ink); }
+.ask__q { font-family: var(--font-loop); font-size: 1.5rem; line-height: 1.25; color: var(--ink); }
 
 /* ---------- star stickers ----------
    Uju's drawn foam stars, used the way the design notes say stars work:
@@ -932,7 +935,7 @@ h1.display {
 .plate__meta {
   display: block;
   font-family: var(--font-loop);
-  font-size: 1rem;
+  font-size: .95rem;
   line-height: 1.2;
   color: var(--ink-soft);
 }
@@ -987,7 +990,7 @@ h1.display {
 .timeline::after  { left: calc(50% + 1.3rem + .25rem); transform: rotate(-.3deg); }
 .tl-when {
   font-family: var(--font-loop);
-  font-size: 1.02rem; line-height: 1.15;
+  font-size: .95rem; line-height: 1.25;
   color: var(--ink-soft);
   margin: 0;
 }
@@ -1303,7 +1306,7 @@ h1.display {
   background: var(--page);
   box-shadow: 0 1px 2px rgba(46, 38, 33, .2);
   font-family: var(--font-loop);
-  font-size: 1.7rem; line-height: 1.15;
+  font-size: 1.25rem; line-height: 1.4;
   white-space: nowrap;
 }
 .envelope__label small { font-family: var(--font-body); font-size: .8rem; color: var(--ink-soft); }
@@ -1394,7 +1397,7 @@ h1.display {
 .glance b {
   display: block;
   font-family: var(--font-loop);
-  font-size: 2rem; line-height: 1;
+  font-size: 1.5rem; line-height: 1.15;
   font-weight: 700;
   color: var(--cover-edge);
 }
@@ -1411,7 +1414,7 @@ h1.display {
 .case-prose .path__label {
   margin: .2rem 0 .5rem;
   font-family: var(--font-loop);
-  font-size: 1.05rem;
+  font-size: .95rem;
   color: var(--ink-soft);
 }
 .path {
@@ -1533,7 +1536,7 @@ h1.display {
   padding: 0 .3rem 0 1.45rem;
   background: var(--page) url("../assets/ui/star-2.png") .2rem 50% / 1.05rem no-repeat;
   font-family: var(--font-loop);
-  font-size: 1.05rem;
+  font-size: .9rem;
   color: var(--cover-edge);
 }
 
@@ -1573,14 +1576,14 @@ h1.display {
   padding: .15rem 0 .15rem 1rem;
   border-left: 3px solid var(--high);
   font-family: var(--font-loop);
-  font-size: 1.55rem; line-height: 1.2;
+  font-size: 1.2rem; line-height: 1.4;
   color: var(--cover-edge);
 }
 
 @media (max-width: 700px) {
   .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .options { grid-template-columns: 1fr; }
-  .pull { font-size: 1.35rem; }
+  .pull { font-size: 1.1rem; }
 }
 
 /* Flows and wireframes run the full width of the card. Each links to the
@@ -1614,7 +1617,7 @@ h1.display {
 .case-margin figcaption {
   margin-top: .4rem;
   font-family: var(--font-loop);
-  font-size: .98rem;
+  font-size: .95rem;
   color: var(--ink-soft);
 }
 
@@ -1838,7 +1841,7 @@ h1.display {
   .envelopes { grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .8rem; padding: 1.2rem 0 0; }
   .envelope { height: 150px; }
   .content--art .envelope { top: 0; }
-  .envelope__label { font-size: 1.15rem; }
+  .envelope__label { font-size: .9rem; }
   .envelope__label small { font-size: .62rem; }
   /* The two Art pages are one stretch of scroll on a phone, so the page
      padding between them would split the four envelopes into two groups. */
@@ -1994,7 +1997,7 @@ h1.display {
 .contact-label .display { color: var(--ink); }
 .content--contact .hand {
   font-family: var(--font-loop);
-  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
   line-height: 1.3;
   color: var(--cover-edge);
 }

@@ -281,7 +281,7 @@ html:not(.thin) .block--l { --lipx: calc(var(--squares) / -2); }
   padding-left: 46px;
   background: color-mix(in srgb, var(--c) 82%, transparent);
   box-shadow: 0 1px 2px rgb(0 0 0 / .15);
-  font: 700 26px/1 var(--font-loop); color: var(--ink);
+  font: 700 18px/1 var(--font-loop); color: var(--ink);
   transform: rotate(var(--r));
   white-space: nowrap;
 }
