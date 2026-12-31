@@ -1595,8 +1595,9 @@ h1.display {
 .case-figure--screen img { border: 1px solid var(--page-2); }
 .case-figure figcaption {
   margin-top: .45rem;
-  font-family: var(--font-loop);
-  font-size: .98rem; line-height: 1.35;
+  /* Full sentences, so the body face: the hand is for short labels. */
+  font-family: var(--font-body);
+  font-size: .9rem; line-height: 1.5;
   color: var(--ink-soft);
 }
 .case-margin {
