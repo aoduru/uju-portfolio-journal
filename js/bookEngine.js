@@ -81,7 +81,7 @@
     if (global.document.fonts && global.document.fonts.ready) {
       global.document.fonts.ready.then(function () {
         self._calibrate();
-        self._placeShadow(self._posedShut);
+        self._placeShadow();
       });
     }
   }
@@ -115,6 +115,17 @@
     return Math.round(k * 1000) / 1000;
   };
 
+  /* ---------- the three poses ----------
+     'open', 'front' (shut, lying on the desk) and 'back'. The back cover is
+     the Contact page, so it has to be read, not just looked at: it is shut
+     but held up at the reading angle, at the open book's size. */
+  BookEngine.prototype._pose = function () {
+    return this.index === 0 ? 'front' : (this.index === this.N ? 'back' : 'open');
+  };
+  BookEngine.prototype._scaleFor = function (pose, fit) {
+    return pose === 'front' ? Math.round(fit * SHUT_K * 1000) / 1000 : fit;
+  };
+
   /* ---------- where the ground shadow goes ----------
      The shadow has to sit under the book's RENDERED bottom edge, and that edge
      cannot be derived from the book's size: it is the result of rotateX, the
@@ -130,6 +141,7 @@
   BookEngine.prototype._calibrate = function () {
     var wasBooting = this.stage.classList.contains('is-booting');
     var wasOpen    = this.root.classList.contains('is-open');
+    var wasHeld    = this.root.classList.contains('is-held-back');
     var prevScale  = this.stage.style.getPropertyValue('--scale');
     var prevVoff   = this.pos.style.getPropertyValue('--voff');
     this.stage.classList.add('is-booting');
@@ -137,10 +149,11 @@
     var fit = this.fitScale();
     var self = this;
 
-    function probe(openPose) {
-      var sc = openPose ? fit : Math.round(fit * SHUT_K * 1000) / 1000;
+    function probe(pose) {
+      var sc = self._scaleFor(pose, fit);
       self.stage.style.setProperty('--scale', sc);
-      self.root.classList.toggle('is-open', openPose);
+      self.root.classList.toggle('is-open', pose === 'open');
+      self.root.classList.toggle('is-held-back', pose === 'back');
 
       /* Recentring is ITERATED to convergence rather than solved, because the
          gain is not quite 1. A Y translation moves every point of the book by
@@ -172,12 +185,11 @@
       return { voff: voff, shy: (b.bottom - (r.top + r.height / 2)) / sc - 8 };
     }
 
-    var open = probe(true), shut = probe(false);
-    this._voffOpen = open.voff; this._shyOpen = open.shy;
-    this._voffShut = shut.voff; this._shyShut = shut.shy;
+    this._place = { open: probe('open'), front: probe('front'), back: probe('back') };
 
     /* Put everything back exactly as it was before anything can paint. */
     this.root.classList.toggle('is-open', wasOpen);
+    this.root.classList.toggle('is-held-back', wasHeld);
     if (prevScale) this.stage.style.setProperty('--scale', prevScale);
     else this.stage.style.removeProperty('--scale');
     if (prevVoff) this.pos.style.setProperty('--voff', prevVoff);
@@ -187,14 +199,13 @@
 
   /* Both measured offsets are applied together, because they come from the
      same projection and must never disagree about where the book is. */
-  BookEngine.prototype._placeShadow = function (shut) {
-    if (this._shyShut === undefined) this._calibrate();
-    this.pos.style.setProperty('--voff',
-      Math.round(shut ? this._voffShut : this._voffOpen) + 'px');
+  BookEngine.prototype._placeShadow = function () {
+    if (!this._place) this._calibrate();
+    var pose = this._pose(), at = this._place[pose];
+    this.pos.style.setProperty('--voff', Math.round(at.voff) + 'px');
     if (!this.shadow) return;
-    var y = shut ? this._shyShut : this._shyOpen;
-    this.shadow.style.setProperty('--shsc', shut ? 0.55 : 1);
-    this.shadow.style.setProperty('--shy', Math.round(y) + 'px');
+    this.shadow.style.setProperty('--shsc', pose === 'open' ? 1 : 0.55);
+    this.shadow.style.setProperty('--shy', Math.round(at.shy) + 'px');
   };
 
   /* z-index is IGNORED inside preserve-3d -- depth decides paint order AND
@@ -234,14 +245,14 @@
       });
       this.stage.style.removeProperty('--scale');
       this.pos.style.removeProperty('--voff');
-      this.root.classList.remove('is-open', 'blk-l', 'blk-r');
+      this.root.classList.remove('is-open', 'is-held-back', 'blk-l', 'blk-r');
       return;
     }
 
     /* Coming back: the cached shadow and recentre offsets were measured
        against a stage that has since changed shape, so they are thrown away
        and taken again. */
-    this._shyShut = this._shyOpen = undefined;
+    this._place = null;
     this.layout(false);
   };
 
@@ -337,6 +348,7 @@
     });
 
     this.root.classList.toggle('is-open', !shut);
+    this.root.classList.toggle('is-held-back', this._pose() === 'back');
 
     /* The blocks flip at a crossover, MID-TURN -- see the stylesheet. Each
        side's flag belongs to one specific leaf: the left block appears or
@@ -365,7 +377,7 @@
        .book's PARENT, and custom properties only cascade downwards. */
     var fit = this.fitScale();
     this.stage.style.setProperty('--shift', this.index === 0 ? -1 : (this.index === this.N ? 1 : 0));
-    this.stage.style.setProperty('--scale', shut ? Math.round(fit * SHUT_K * 1000) / 1000 : fit);
+    this.stage.style.setProperty('--scale', this._scaleFor(this._pose(), fit));
     this.stage.style.setProperty('--posedelay', poseDelay + 'ms');
     this.stage.style.setProperty('--standup', STANDUP + 'ms');
     /* The book's own move spans the WHOLE riffle, however many leaves are in
@@ -377,7 +389,7 @@
     /* Measured per pose, not guessed -- see _calibrate. Set to the TARGET pose's
        value at the start of the move, so the shadow travels with the book on
        the same transition instead of being corrected after it lands. */
-    this._placeShadow(shut);
+    this._placeShadow();
     this._posedShut = shut;
 
     this.root.dispatchEvent(new CustomEvent('book:change', {
@@ -515,14 +527,12 @@
     if (global.ResizeObserver) {
       new ResizeObserver(function () {
         if (!self.enabled) return;
-        var shut = (self.index === 0 || self.index === self.N);
-        var fit  = self.fitScale();
         self.stage.style.setProperty('--scale',
-          shut ? Math.round(fit * SHUT_K * 1000) / 1000 : fit);
+          self._scaleFor(self._pose(), self.fitScale()));
         /* The projected bottom edge depends on the stage's height, so a resize
            invalidates both cached offsets. */
         self._calibrate();
-        self._placeShadow(shut);
+        self._placeShadow();
       }).observe(this.stage);
     }
   };

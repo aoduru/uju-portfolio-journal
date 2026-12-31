@@ -237,6 +237,9 @@ body {
    up to a reading angle. This one transform is most of what sells "it got
    picked up". */
 .book.is-open { --tilt: 10deg; }
+/* The back cover is the Contact page, so it is held up to be read rather than
+   laid flat: at 52deg the email and links were small and squashed. */
+.book.is-held-back { --tilt: 10deg; }
 
 /* ---------- a leaf ----------
    Hinged on its LEFT edge, which is the spine at the book's centre.
@@ -357,7 +360,7 @@ body {
    board is matte, so it went when the cover became leather. */
 .book:not(.is-open) { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
-  .book:not(.is-open):hover { --tilt: 47deg; }
+  .book:not(.is-open):not(.is-held-back):hover { --tilt: 47deg; }
 }
 
 /* ---------- the ground ---------- */
