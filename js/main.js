@@ -166,7 +166,10 @@
        animated scroll on arrival looks like the page loaded wrong. */
     if (flat.active) flat.goToPage(parts[0], false);
     else engine.goToPage(parts[0], false, false);
-    if (parts[1]) card.openBySlug(parts[0], parts[1], { animate: false });
+    /* On a RELOAD this entry already says the card is open. Pushing a second
+       copy made closing the card step back onto the first and reopen it. */
+    var already = history.state && history.state.card === start;
+    if (parts[1]) card.openBySlug(parts[0], parts[1], { animate: false, push: !already });
   }
 
   /* ---------- deep link while already here ----------
